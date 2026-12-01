@@ -67,6 +67,9 @@
       -->
     <thrift.version>0.25.0</thrift.version>
     <thrift.sha256>66da4707214c54c94bac082103dc67adaf9e08925662700f269170a7b534b214</thrift.sha256>
+
+    <!-- The version shown on the download page of the website -->
+    <site-flume-rpc.version>2.0.0</site-flume-rpc.version>
   </properties>
 
   <dependencyManagement>
