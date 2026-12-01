@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Flume RPC Developer Guide :: Apache Flume RPC</title>
+    <link rel="canonical" href="https://logging.apache.org/flume/2.x/rpc/developer-guide.html">
+    <meta name="generator" content="Antora 3.2.1">
+    <link rel="stylesheet" href="./_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://logging.apache.org/flume/2.x/rpc">Apache Flume RPC</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">Apache Flume RPC</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="user-guide.html">User Guide</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="developer-guide.html">Developer Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="download.html">Download</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="release-notes.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="source.html">Source Repository</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="/flume/2.x/index.html">Apache Flume</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Apache Flume RPC</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Apache Flume RPC</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Apache Flume RPC</a></li>
+    <li><a href="developer-guide.html">Developer Guide</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Flume RPC Developer Guide</h1>
+<div class="sect1">
+<h2 id="rpc-clients-avro-and-thrift"><a class="anchor" href="#rpc-clients-avro-and-thrift"></a>RPC clients - Avro and Thrift</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Flume supports Avro as the default RPC protocol. The
+<code>NettyAvroRpcClient</code> and <code>ThriftRpcClient</code> implement the <code>RpcClient</code>
+interface. The client needs to create this object with the host and port of
+the target Flume agent, and can then use the <code>RpcClient</code> to send data into
+the agent. The following example shows how to use the Flume Client SDK API
+within a user&#8217;s data-generating application:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">import java.nio.charset.Charset;
+import org.apache.flume.api.FlumeClientException;
+import org.apache.flume.api.RpcClient;
+import org.apache.flume.api.RpcClientFactory;
+import org.apache.flume.event.Event;
+import org.apache.flume.event.EventBuilder;
+
+public class MyApp {
+  public static void main(String[] args) {
+    MyRpcClientFacade client = new MyRpcClientFacade();
+    // Initialize client with the remote Flume agent's host and port
+    client.init("host.example.org", 41414);
+
+    // Send 10 events to the remote Flume agent. That agent should be
+    // configured to listen with an AvroSource.
+    String sampleData = "Hello Flume!";
+    for (int i = 0; i &lt; 10; i++) {
+      client.sendDataToFlume(sampleData);
+    }
+
+    client.cleanUp();
+  }
+}
+
+class MyRpcClientFacade {
+  private RpcClient client;
+  private String hostname;
+  private int port;
+
+  public void init(String hostname, int port) {
+    // Setup the RPC connection
+    this.hostname = hostname;
+    this.port = port;
+    this.client = RpcClientFactory.getDefaultInstance(hostname, port);
+    // Use the following method to create a thrift client (instead of the above line):
+    // this.client = RpcClientFactory.getThriftInstance(hostname, port);
+  }
+
+  public void sendDataToFlume(String data) {
+    // Create a Flume Event object that encapsulates the sample data
+    Event event = EventBuilder.withBody(data, Charset.forName("UTF-8"));
+
+    // Send the event
+    try {
+      client.append(event);
+    } catch (FlumeClientException e) {
+      // clean up and recreate the client
+      client.close();
+      client = null;
+      client = RpcClientFactory.getDefaultInstance(hostname, port);
+      // Use the following method to create a thrift client (instead of the above line):
+      // this.client = RpcClientFactory.getThriftInstance(hostname, port);
+    }
+  }
+
+  public void cleanUp() {
+    // Close the RPC connection
+    client.close();
+  }
+
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The remote Flume agent needs to have an <code>AvroSource</code> (or a
+<code>ThriftSource</code> if you are using a Thrift client) listening on some port.
+Below is an example Flume agent configuration that&#8217;s waiting for a connection
+from MyApp:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">a1.channels = c1
+a1.sources = r1
+a1.sinks = k1
+
+a1.channels.c1.type = memory
+
+a1.sources.r1.channels = c1
+a1.sources.r1.type = avro
+# For using a thrift source set the following instead of the above line.
+# a1.source.r1.type = thrift
+a1.sources.r1.bind = 0.0.0.0
+a1.sources.r1.port = 41414
+
+a1.sinks.k1.channel = c1
+a1.sinks.k1.type = logger</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For more flexibility, the default Flume client implementations
+(<code>NettyAvroRpcClient</code> and <code>ThriftRpcClient</code>) can be configured with these
+properties.
+The <code>avro</code> client type requires <code>flume-avro-client</code> on the classpath,
+and the <code>thrift</code> client type requires <code>flume-thrift-client</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">client.type = avro (or its alias default) or thrift
+
+hosts = h1                           # default client accepts only 1 host
+                                     # (additional hosts will be ignored)
+
+hosts.h1 = host1.example.org:41414   # host and port must both be specified
+                                     # (neither has a default)
+
+batch-size = 100                     # Must be &gt;=1 (default: 100)
+
+connect-timeout = 20000              # Must be &gt;=1000 (default: 20000)
+
+request-timeout = 20000              # Must be &gt;=1000 (default: 20000)</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="secure-rpc-client-thrift"><a class="anchor" href="#secure-rpc-client-thrift"></a>Secure RPC client - Thrift</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>As of Flume 1.6.0, Thrift source and sink supports kerberos based authentication.
+The client needs to use the getThriftInstance method of <code>SecureRpcClientFactory</code>
+to get hold of a <code>SecureThriftRpcClient</code>. <code>SecureThriftRpcClient</code> extends
+<code>ThriftRpcClient</code> which implements the <code>RpcClient</code> interface.
+The kerberos authentication module resides in <code>flume-auth</code> module
+which is required in classpath,
+when using the <code>SecureRpcClientFactory</code>.
+Both the client
+principal and the client keytab should be passed in as parameters through the
+properties and they reflect the credentials of the client to authenticate
+against the kerberos KDC. In addition, the server principal of the destination
+Thrift source to which this client is connecting to, should also be provided.
+The following example shows how to use the <code>SecureRpcClientFactory</code>
+within a user&#8217;s data-generating application:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">import java.nio.charset.Charset;
+import java.util.Properties;
+import org.apache.flume.api.FlumeClientException;
+import org.apache.flume.api.RpcClient;
+import org.apache.flume.api.RpcClientConfigurationConstants;
+import org.apache.flume.client.thrift.SecureRpcClientFactory;
+import org.apache.flume.event.Event;
+import org.apache.flume.event.EventBuilder;
+
+public class MyApp {
+  public static void main(String[] args) {
+    MySecureRpcClientFacade client = new MySecureRpcClientFacade();
+    // Initialize client with the remote Flume agent's host, port
+    Properties props = new Properties();
+    props.setProperty(RpcClientConfigurationConstants.CONFIG_CLIENT_TYPE, "thrift");
+    props.setProperty("hosts", "h1");
+    props.setProperty("hosts.h1", "client.example.org"+":"+ String.valueOf(41414));
+
+    // Initialize client with the kerberos authentication related properties
+    props.setProperty("kerberos", "true");
+    props.setProperty("client-principal", "flumeclient/client.example.org@EXAMPLE.ORG");
+    props.setProperty("client-keytab", "/tmp/flumeclient.keytab");
+    props.setProperty("server-principal", "flume/server.example.org@EXAMPLE.ORG");
+    client.init(props);
+
+    // Send 10 events to the remote Flume agent. That agent should be
+    // configured to listen with an AvroSource.
+    String sampleData = "Hello Flume!";
+    for (int i = 0; i &lt; 10; i++) {
+      client.sendDataToFlume(sampleData);
+    }
+
+    client.cleanUp();
+  }
+}
+
+class MySecureRpcClientFacade {
+  private RpcClient client;
+  private Properties properties;
+
+  public void init(Properties properties) {
+    // Setup the RPC connection
+    this.properties = properties;
+    // Create the ThriftSecureRpcClient instance by using SecureRpcClientFactory
+    this.client = SecureRpcClientFactory.getThriftInstance(properties);
+  }
+
+  public void sendDataToFlume(String data) {
+    // Create a Flume Event object that encapsulates the sample data
+    Event event = EventBuilder.withBody(data, Charset.forName("UTF-8"));
+
+    // Send the event
+    try {
+      client.append(event);
+    } catch (FlumeClientException e) {
+      // clean up and recreate the client
+      client.close();
+      client = null;
+      client = SecureRpcClientFactory.getThriftInstance(properties);
+    }
+  }
+
+  public void cleanUp() {
+    // Close the RPC connection
+    client.close();
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The remote <code>ThriftSource</code> should be started in kerberos mode.
+Below is an example Flume agent configuration that&#8217;s waiting for a connection
+from MyApp:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-properties hljs" data-lang="properties">a1.channels = c1
+a1.sources = r1
+a1.sinks = k1
+
+a1.channels.c1.type = memory
+
+a1.sources.r1.channels = c1
+a1.sources.r1.type = thrift
+a1.sources.r1.bind = 0.0.0.0
+a1.sources.r1.port = 41414
+a1.sources.r1.kerberos = true
+a1.sources.r1.agent-principal = flume/server.example.org@EXAMPLE.ORG
+a1.sources.r1.agent-keytab = /tmp/flume.keytab
+
+
+a1.sinks.k1.channel = c1
+a1.sinks.k1.type = logger</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="embedded-agent"><a class="anchor" href="#embedded-agent"></a>Embedded agent</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Flume has an embedded agent api which allows users to embed an agent in their
+application. This agent is meant to be lightweight and as such not all
+sources, sinks, and channels are allowed. Specifically the source used
+is a special embedded source and events should be send to the source
+via the put, putAll methods on the EmbeddedAgent object. Only File Channel
+and Memory Channel are allowed as channels while Avro Sink is the only
+supported sink. Interceptors are also supported by the embedded agent.</p>
+</div>
+<div class="paragraph">
+<p>Note: The embedded agent has a dependency on hadoop-core.jar.</p>
+</div>
+<div class="paragraph">
+<p>Configuration of an Embedded Agent is similar to configuration of a
+full Agent. The following is an exhaustive list of configration options:</p>
+</div>
+<div class="paragraph">
+<p>Required properties are in <strong>bold</strong>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property Name</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">source.type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">embedded</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The only available source is the embedded source.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>channel.type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="dlist">
+<dl>
+<dt class="hdlist1">&#8201;&#8212;&#8201;</dt>
+<dd>
+<p>to MemoryChannel</p>
+</dd>
+</dl>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="dlist">
+<dl>
+<dt class="hdlist1">Either <code>memory</code> or <code>file</code> which correspond</dt>
+<dd>
+<p>and FileChannel respectively.</p>
+</dd>
+</dl>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">channel.*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration options for the channel type requested,</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">se</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">e MemoryChannel or</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FileChannel user guide for an exhaustive list.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>sinks</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">List of sink names</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>sink.type</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Property name must match a name in the list of sinks.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Va</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lue must be ``avro</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">``</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sink.*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration options for the sink.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Se</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">e AvroSink user gu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ide for an exhaustive list,</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ho</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">wever note AvroSin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">k requires at least hostname and port.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>processor.type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="dlist">
+<dl>
+<dt class="hdlist1">&#8201;&#8212;&#8201;</dt>
+<dd>
+<p>to FailoverS</p>
+</dd>
+</dl>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Either <code>failover</code> or <code>load_balance</code> which correspond
+inksProcessor and LoadBalancingSinkProcessor respectively.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">processor.*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration options for the sink processor selected.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Se</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">e FailoverSinksPro</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cessor and LoadBalancingSinkProcessor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">us</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">er guide for an ex</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">haustive list.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">source.interceptors</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of interceptors</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">source.interceptors.*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration options for individual interceptors</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ecified in the sou</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">rce.interceptors property</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Below is an example of how to use the agent:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">Map&lt;String, String&gt; properties = new HashMap&lt;String, String&gt;();
+properties.put("channel.type", "memory");
+properties.put("channel.capacity", "200");
+properties.put("sinks", "sink1 sink2");
+properties.put("sink1.type", "avro");
+properties.put("sink2.type", "avro");
+properties.put("sink1.hostname", "collector1.apache.org");
+properties.put("sink1.port", "5564");
+properties.put("sink2.hostname", "collector2.apache.org");
+properties.put("sink2.port",  "5565");
+properties.put("processor.type", "load_balance");
+properties.put("source.interceptors", "i1");
+properties.put("source.interceptors.i1.type", "static");
+properties.put("source.interceptors.i1.key", "key1");
+properties.put("source.interceptors.i1.value", "value1");
+
+EmbeddedAgent agent = new EmbeddedAgent("myagent");
+
+agent.configure(properties);
+agent.start();
+
+List&lt;Event&gt; events = Lists.newArrayList();
+
+events.add(event);
+events.add(event);
+events.add(event);
+events.add(event);
+
+agent.putAll(events);
+
+...
+
+agent.stop();</code></pre>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="./_/js/site.js" data-ui-root-path="./_"></script>
+<script async src="./_/js/vendor/highlight.js"></script>
+  </body>
+</html>
