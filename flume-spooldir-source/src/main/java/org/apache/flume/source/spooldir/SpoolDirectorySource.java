@@ -55,6 +55,8 @@ import static org.apache.flume.source.spooldir.SpoolDirectorySourceConfiguration
 import static org.apache.flume.source.spooldir.SpoolDirectorySourceConfigurationConstants.TRACKER_DIR;
 import static org.apache.flume.source.spooldir.SpoolDirectorySourceConfigurationConstants.TRACKING_POLICY;
 
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceProvider;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Throwables;
@@ -68,6 +70,7 @@ import java.util.concurrent.TimeUnit;
 import org.apache.flume.Context;
 import org.apache.flume.EventDrivenSource;
 import org.apache.flume.FlumeException;
+import org.apache.flume.Source;
 import org.apache.flume.conf.BatchSizeSupported;
 import org.apache.flume.conf.Configurable;
 import org.apache.flume.event.Event;
@@ -78,6 +81,8 @@ import org.apache.flume.serialization.DecodeErrorPolicy;
 import org.apache.flume.serialization.LineDeserializer;
 import org.apache.flume.source.AbstractSource;
 import org.apache.flume.source.spooldir.SpoolDirectorySourceConfigurationConstants.ConsumeOrder;
+import org.apache.flume.spi.AbstractComponentProvider;
+import org.apache.flume.spi.SourceProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -335,6 +340,17 @@ public class SpoolDirectorySource extends AbstractSource
                 backoffInterval = backoffInterval >= maxBackoff ? maxBackoff : backoffInterval;
             }
             return backoffInterval;
+        }
+    }
+
+    /**
+     * Provides the {@code spooldir} source type.
+     */
+    @ServiceProvider(value = SourceProvider.class, resolution = Resolution.OPTIONAL)
+    public static final class Provider extends AbstractComponentProvider<Source> implements SourceProvider {
+
+        public Provider() {
+            super("spooldir", SpoolDirectorySource.class);
         }
     }
 }

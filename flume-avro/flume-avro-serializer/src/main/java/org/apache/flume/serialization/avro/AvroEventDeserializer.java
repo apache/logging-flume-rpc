@@ -16,6 +16,8 @@
  */
 package org.apache.flume.serialization.avro;
 
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceProvider;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.Lists;
 import java.io.ByteArrayOutputStream;
@@ -42,6 +44,8 @@ import org.apache.flume.serialization.EventDeserializer;
 import org.apache.flume.serialization.LengthMeasurable;
 import org.apache.flume.serialization.RemoteMarkable;
 import org.apache.flume.serialization.ResettableInputStream;
+import org.apache.flume.spi.AbstractComponentProvider;
+import org.apache.flume.spi.EventDeserializerProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -208,6 +212,18 @@ public class AvroEventDeserializer implements EventDeserializer {
         @Override
         public void close() throws IOException {
             ris.close();
+        }
+    }
+
+    /**
+     * Provides the {@code avro} event deserializer type.
+     */
+    @ServiceProvider(value = EventDeserializerProvider.class, resolution = Resolution.OPTIONAL)
+    public static final class Provider extends AbstractComponentProvider<EventDeserializer.Builder>
+            implements EventDeserializerProvider {
+
+        public Provider() {
+            super("avro", AvroEventDeserializer.Builder.class);
         }
     }
 }
