@@ -122,7 +122,7 @@ public class AvroSink extends AbstractRpcSink {
     public static final class Provider extends AbstractComponentProvider<Sink> implements SinkProvider {
 
         public Provider() {
-            super("avro", AvroSink.class);
+            super("avro", AvroSink::new);
         }
     }
 }

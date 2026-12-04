@@ -123,7 +123,7 @@ public class ThriftSink extends AbstractRpcSink {
     public static final class Provider extends AbstractComponentProvider<Sink> implements SinkProvider {
 
         public Provider() {
-            super("thrift", ThriftSink.class);
+            super("thrift", ThriftSink::new);
         }
     }
 }

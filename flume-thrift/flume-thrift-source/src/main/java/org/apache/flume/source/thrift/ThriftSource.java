@@ -404,7 +404,7 @@ public class ThriftSource extends SslContextAwareAbstractSource implements Confi
     public static final class Provider extends AbstractComponentProvider<Source> implements SourceProvider {
 
         public Provider() {
-            super("thrift", ThriftSource.class);
+            super("thrift", ThriftSource::new);
         }
     }
 }
