@@ -16,12 +16,17 @@
  */
 package org.apache.flume.sink.thrift;
 
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceProvider;
 import java.io.IOException;
 import java.util.Properties;
+import org.apache.flume.Sink;
 import org.apache.flume.api.RpcClient;
 import org.apache.flume.api.RpcClientConfigurationConstants;
 import org.apache.flume.api.RpcClientFactory;
 import org.apache.flume.sink.AbstractRpcSink;
+import org.apache.flume.spi.AbstractComponentProvider;
+import org.apache.flume.spi.SinkProvider;
 
 /**
  * <p>
@@ -109,5 +114,16 @@ public class ThriftSink extends AbstractRpcSink {
         props.setProperty(
                 RpcClientConfigurationConstants.CONFIG_CLIENT_TYPE, RpcClientConfigurationConstants.THRIFT_CLIENT_TYPE);
         return RpcClientFactory.getInstance(props);
+    }
+
+    /**
+     * Provides the {@code thrift} sink type.
+     */
+    @ServiceProvider(value = SinkProvider.class, resolution = Resolution.OPTIONAL)
+    public static final class Provider extends AbstractComponentProvider<Sink> implements SinkProvider {
+
+        public Provider() {
+            super("thrift", ThriftSink.class);
+        }
     }
 }

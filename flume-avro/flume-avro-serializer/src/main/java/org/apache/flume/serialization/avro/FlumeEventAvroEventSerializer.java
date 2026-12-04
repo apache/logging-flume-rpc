@@ -16,11 +16,15 @@
  */
 package org.apache.flume.serialization.avro;
 
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceProvider;
 import java.io.OutputStream;
 import org.apache.avro.Schema;
 import org.apache.flume.Context;
 import org.apache.flume.event.Event;
 import org.apache.flume.serialization.EventSerializer;
+import org.apache.flume.spi.AbstractComponentProvider;
+import org.apache.flume.spi.EventSerializerProvider;
 
 public class FlumeEventAvroEventSerializer extends AbstractAvroEventSerializer<Event> {
 
@@ -62,6 +66,18 @@ public class FlumeEventAvroEventSerializer extends AbstractAvroEventSerializer<E
             FlumeEventAvroEventSerializer writer = new FlumeEventAvroEventSerializer(out);
             writer.configure(context);
             return writer;
+        }
+    }
+
+    /**
+     * Provides the {@code avro_event} event serializer type.
+     */
+    @ServiceProvider(value = EventSerializerProvider.class, resolution = Resolution.OPTIONAL)
+    public static final class Provider extends AbstractComponentProvider<EventSerializer.Builder>
+            implements EventSerializerProvider {
+
+        public Provider() {
+            super("avro_event", FlumeEventAvroEventSerializer.Builder.class);
         }
     }
 }
