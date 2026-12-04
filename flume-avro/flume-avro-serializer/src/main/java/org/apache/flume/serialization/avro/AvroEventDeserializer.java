@@ -223,7 +223,7 @@ public class AvroEventDeserializer implements EventDeserializer {
             implements EventDeserializerProvider {
 
         public Provider() {
-            super("avro", AvroEventDeserializer.Builder.class);
+            super("avro", AvroEventDeserializer.Builder::new);
         }
     }
 }

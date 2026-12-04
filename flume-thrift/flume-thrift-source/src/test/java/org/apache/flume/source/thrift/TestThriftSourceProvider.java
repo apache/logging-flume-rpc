@@ -30,7 +30,7 @@ public class TestThriftSourceProvider {
     public void registersThriftSourceProvider() {
         Map<String, Class<?>> providers = new HashMap<>();
         for (SourceProvider provider : ServiceLoader.load(SourceProvider.class)) {
-            providers.put(provider.getName(), provider.getComponentClass());
+            providers.put(provider.getName(), provider.create().getClass());
         }
         assertEquals(ThriftSource.class, providers.get("thrift"));
     }
