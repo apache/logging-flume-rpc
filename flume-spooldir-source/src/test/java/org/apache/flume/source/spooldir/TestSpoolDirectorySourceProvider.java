@@ -30,7 +30,7 @@ public class TestSpoolDirectorySourceProvider {
     public void registersSpoolDirectorySourceProvider() {
         Map<String, Class<?>> providers = new HashMap<>();
         for (SourceProvider provider : ServiceLoader.load(SourceProvider.class)) {
-            providers.put(provider.getName(), provider.getComponentClass());
+            providers.put(provider.getName(), provider.create().getClass());
         }
         assertEquals(SpoolDirectorySource.class, providers.get("spooldir"));
     }

@@ -363,7 +363,7 @@ public class AvroSource extends SslContextAwareAbstractSource
     public static final class Provider extends AbstractComponentProvider<Source> implements SourceProvider {
 
         public Provider() {
-            super("avro", AvroSource.class);
+            super("avro", AvroSource::new);
         }
     }
 }

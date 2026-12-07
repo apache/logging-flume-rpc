@@ -31,7 +31,7 @@ public class TestComponentProviders {
     public void registersAvroEventDeserializerProvider() {
         Map<String, Class<?>> providers = new HashMap<>();
         for (EventDeserializerProvider provider : ServiceLoader.load(EventDeserializerProvider.class)) {
-            providers.put(provider.getName(), provider.getComponentClass());
+            providers.put(provider.getName(), provider.create().getClass());
         }
         assertEquals(AvroEventDeserializer.Builder.class, providers.get("avro"));
     }
@@ -40,7 +40,7 @@ public class TestComponentProviders {
     public void registersFlumeEventAvroEventSerializerProvider() {
         Map<String, Class<?>> providers = new HashMap<>();
         for (EventSerializerProvider provider : ServiceLoader.load(EventSerializerProvider.class)) {
-            providers.put(provider.getName(), provider.getComponentClass());
+            providers.put(provider.getName(), provider.create().getClass());
         }
         assertEquals(FlumeEventAvroEventSerializer.Builder.class, providers.get("avro_event"));
     }

@@ -77,7 +77,7 @@ public class FlumeEventAvroEventSerializer extends AbstractAvroEventSerializer<E
             implements EventSerializerProvider {
 
         public Provider() {
-            super("avro_event", FlumeEventAvroEventSerializer.Builder.class);
+            super("avro_event", FlumeEventAvroEventSerializer.Builder::new);
         }
     }
 }

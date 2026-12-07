@@ -350,7 +350,7 @@ public class SpoolDirectorySource extends AbstractSource
     public static final class Provider extends AbstractComponentProvider<Source> implements SourceProvider {
 
         public Provider() {
-            super("spooldir", SpoolDirectorySource.class);
+            super("spooldir", SpoolDirectorySource::new);
         }
     }
 }
