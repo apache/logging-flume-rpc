@@ -93,6 +93,11 @@ public class NettyAvroRpcClient extends SSLContextAwareAbstractRpcClient {
     private Transceiver transceiver;
     private AvroSourceProtocol.Callback avroClient;
     private static final Logger logger = LoggerFactory.getLogger(NettyAvroRpcClient.class);
+
+    static {
+        AvroClassTrust.install();
+    }
+
     private boolean enableDeflateCompression;
     private int compressionLevel;
 

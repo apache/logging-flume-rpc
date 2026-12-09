@@ -48,6 +48,7 @@ import org.apache.flume.Source;
 import org.apache.flume.avro.AvroFlumeEvent;
 import org.apache.flume.avro.AvroSourceProtocol;
 import org.apache.flume.avro.Status;
+import org.apache.flume.client.avro.AvroClassTrust;
 import org.apache.flume.conf.Configurable;
 import org.apache.flume.conf.Configurables;
 import org.apache.flume.conf.LogPrivacyUtil;
@@ -119,6 +120,10 @@ public class AvroSource extends SslContextAwareAbstractSource
     private static final String THREADS = "threads";
 
     private static final Logger logger = LoggerFactory.getLogger(AvroSource.class);
+
+    static {
+        AvroClassTrust.install();
+    }
 
     private static final String PORT_KEY = "port";
     private static final String BIND_KEY = "bind";

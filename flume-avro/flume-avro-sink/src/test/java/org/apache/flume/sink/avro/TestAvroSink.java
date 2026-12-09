@@ -56,6 +56,7 @@ import org.apache.flume.channel.BasicTransactionSemantics;
 import org.apache.flume.channel.ChannelProcessor;
 import org.apache.flume.channel.MemoryChannel;
 import org.apache.flume.channel.ReplicatingChannelSelector;
+import org.apache.flume.client.avro.AvroClassTrust;
 import org.apache.flume.conf.Configurables;
 import org.apache.flume.event.Event;
 import org.apache.flume.event.EventBuilder;
@@ -74,6 +75,11 @@ import org.slf4j.LoggerFactory;
 public class TestAvroSink {
 
     private static final Logger logger = LoggerFactory.getLogger(TestAvroSink.class);
+
+    static {
+        AvroClassTrust.install();
+    }
+
     private static final String hostname = "127.0.0.1";
     private static final Integer port;
 
