@@ -29,9 +29,6 @@ import org.apache.flume.FlumeException;
 import org.apache.flume.annotations.InterfaceAudience;
 import org.apache.flume.annotations.InterfaceStability;
 import org.apache.flume.conf.BasicConfigurationConstants;
-import org.apache.flume.conf.channel.ChannelType;
-import org.apache.flume.conf.sink.SinkProcessorType;
-import org.apache.flume.conf.sink.SinkType;
 
 /**
  * Stores publicly accessible configuration constants and private
@@ -99,41 +96,41 @@ public class EmbeddedAgentConfiguration {
      * configuration information. This is the recommended channel to use for
      * Embedded Agents.
      */
-    public static final String CHANNEL_TYPE_MEMORY = ChannelType.MEMORY.name();
+    public static final String CHANNEL_TYPE_MEMORY = "MEMORY";
 
     /**
      * Spillable Memory channel which stores events in heap. See Flume User Guide for
      * configuration information. This is the recommended channel to use for
      * Embedded Agents.
      */
-    public static final String CHANNEL_TYPE_SPILLABLEMEMORY = ChannelType.SPILLABLEMEMORY.name();
+    public static final String CHANNEL_TYPE_SPILLABLEMEMORY = "SPILLABLEMEMORY";
 
     /**
      * File based channel which stores events in on local disk. See Flume User
      * Guide for configuration information.
      */
-    public static final String CHANNEL_TYPE_FILE = ChannelType.FILE.name();
+    public static final String CHANNEL_TYPE_FILE = "FILE";
 
     /**
      * Avro sink which can send events to a downstream avro source. This is the
      * only supported sink for Embedded Agents.
      */
-    public static final String SINK_TYPE_AVRO = SinkType.AVRO.name();
+    public static final String SINK_TYPE_AVRO = "AVRO";
 
     /**
      * Default sink processors which may be used when there is only a single sink.
      */
-    public static final String SINK_PROCESSOR_TYPE_DEFAULT = SinkProcessorType.DEFAULT.name();
+    public static final String SINK_PROCESSOR_TYPE_DEFAULT = "DEFAULT";
     /**
      * Failover sink processor. See Flume User Guide for configuration
      * information.
      */
-    public static final String SINK_PROCESSOR_TYPE_FAILOVER = SinkProcessorType.FAILOVER.name();
+    public static final String SINK_PROCESSOR_TYPE_FAILOVER = "FAILOVER";
     /**
      * Load balancing sink processor. See Flume User Guide for configuration
      * information.
      */
-    public static final String SINK_PROCESSOR_TYPE_LOAD_BALANCE = SinkProcessorType.LOAD_BALANCE.name();
+    public static final String SINK_PROCESSOR_TYPE_LOAD_BALANCE = "LOAD_BALANCE";
 
     private static final String[] ALLOWED_SOURCES = {
         SOURCE_TYPE_EMBEDDED_ALIAS, SOURCE_TYPE_EMBEDDED,
