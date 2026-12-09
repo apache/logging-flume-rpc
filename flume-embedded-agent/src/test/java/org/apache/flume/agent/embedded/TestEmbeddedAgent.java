@@ -35,6 +35,7 @@ import org.apache.avro.ipc.specific.SpecificResponder;
 import org.apache.flume.avro.AvroFlumeEvent;
 import org.apache.flume.avro.AvroSourceProtocol;
 import org.apache.flume.avro.Status;
+import org.apache.flume.client.avro.AvroClassTrust;
 import org.apache.flume.event.Event;
 import org.apache.flume.event.EventBuilder;
 import org.junit.After;
@@ -46,6 +47,11 @@ import org.slf4j.LoggerFactory;
 
 public class TestEmbeddedAgent {
     private static final Logger LOGGER = LoggerFactory.getLogger(TestEmbeddedAgent.class);
+
+    static {
+        AvroClassTrust.install();
+    }
+
     private static final String HOSTNAME = "localhost";
     private static AtomicInteger serialNumber = new AtomicInteger(0);
     private EmbeddedAgent agent;

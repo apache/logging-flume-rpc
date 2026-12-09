@@ -25,6 +25,7 @@ import org.apache.avro.io.DatumReader;
 import org.apache.avro.io.DatumWriter;
 import org.apache.avro.specific.SpecificDatumReader;
 import org.apache.avro.specific.SpecificDatumWriter;
+import org.apache.avro.util.ClassSecurityValidator;
 import org.apache.flume.annotations.InterfaceAudience;
 import org.apache.flume.annotations.InterfaceStability;
 import org.apache.flume.serialization.PositionTracker;
@@ -42,6 +43,15 @@ import org.apache.flume.serialization.PositionTracker;
 @InterfaceAudience.Private
 @InterfaceStability.Evolving
 public class DurablePositionTracker implements PositionTracker {
+
+    static {
+        // Avro 1.12.2+ only resolves classes it has been told to trust.
+        ClassSecurityValidator.setGlobal(ClassSecurityValidator.composite(
+                ClassSecurityValidator.getGlobal(),
+                ClassSecurityValidator.builder()
+                        .add(TransferStateFileMeta.class)
+                        .build()));
+    }
 
     private final File trackerFile;
     private final DataFileWriter<TransferStateFileMeta> writer;

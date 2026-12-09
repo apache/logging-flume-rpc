@@ -54,6 +54,10 @@ public class RpcTestUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(RpcTestUtils.class);
 
+    static {
+        AvroClassTrust.install();
+    }
+
     private static final String localhost = "localhost";
 
     /**
