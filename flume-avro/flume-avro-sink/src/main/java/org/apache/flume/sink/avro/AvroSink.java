@@ -16,6 +16,8 @@
  */
 package org.apache.flume.sink.avro;
 
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceProvider;
 import java.io.IOException;
 import java.util.Properties;
 import org.apache.flume.Channel;
@@ -23,6 +25,8 @@ import org.apache.flume.Sink;
 import org.apache.flume.api.RpcClient;
 import org.apache.flume.api.RpcClientFactory;
 import org.apache.flume.sink.AbstractRpcSink;
+import org.apache.flume.spi.AbstractComponentProvider;
+import org.apache.flume.spi.SinkProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -109,5 +113,16 @@ public class AvroSink extends AbstractRpcSink {
     protected RpcClient initializeRpcClient(Properties props) throws IOException {
         logger.info("Attempting to create Avro Rpc client.");
         return RpcClientFactory.getInstance(props);
+    }
+
+    /**
+     * Provides the {@code avro} sink type.
+     */
+    @ServiceProvider(value = SinkProvider.class, resolution = Resolution.OPTIONAL)
+    public static final class Provider extends AbstractComponentProvider<Sink> implements SinkProvider {
+
+        public Provider() {
+            super("avro", AvroSink::new);
+        }
     }
 }

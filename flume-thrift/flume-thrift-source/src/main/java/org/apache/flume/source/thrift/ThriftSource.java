@@ -16,6 +16,8 @@
  */
 package org.apache.flume.source.thrift;
 
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceProvider;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
@@ -39,6 +41,7 @@ import javax.security.sasl.Sasl;
 import org.apache.flume.Context;
 import org.apache.flume.EventDrivenSource;
 import org.apache.flume.FlumeException;
+import org.apache.flume.Source;
 import org.apache.flume.auth.FlumeAuthenticationUtil;
 import org.apache.flume.auth.FlumeAuthenticator;
 import org.apache.flume.conf.Configurable;
@@ -47,6 +50,8 @@ import org.apache.flume.event.EventBuilder;
 import org.apache.flume.exception.ChannelException;
 import org.apache.flume.instrumentation.SourceCounter;
 import org.apache.flume.source.SslContextAwareAbstractSource;
+import org.apache.flume.spi.AbstractComponentProvider;
+import org.apache.flume.spi.SourceProvider;
 import org.apache.flume.thrift.Status;
 import org.apache.flume.thrift.ThriftFlumeEvent;
 import org.apache.flume.thrift.ThriftSourceProtocol;
@@ -389,6 +394,17 @@ public class ThriftSource extends SslContextAwareAbstractSource implements Confi
             sourceCounter.incrementAppendBatchAcceptedCount();
             sourceCounter.addToEventAcceptedCount(events.size());
             return Status.OK;
+        }
+    }
+
+    /**
+     * Provides the {@code thrift} source type.
+     */
+    @ServiceProvider(value = SourceProvider.class, resolution = Resolution.OPTIONAL)
+    public static final class Provider extends AbstractComponentProvider<Source> implements SourceProvider {
+
+        public Provider() {
+            super("thrift", ThriftSource::new);
         }
     }
 }

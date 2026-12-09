@@ -1,0 +1,347 @@
+////
+    Licensed to the Apache Software Foundation (ASF) under one or more
+    contributor license agreements.  See the NOTICE file distributed with
+    this work for additional information regarding copyright ownership.
+    The ASF licenses this file to You under the Apache License, Version 2.0
+    (the "License"); you may not use this file except in compliance with
+    the License.  You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+////
+
+= Flume RPC Developer Guide
+
+[#rpc-clients-avro-and-thrift]
+== RPC clients - Avro and Thrift
+
+Flume supports Avro as the default RPC protocol. The
+`NettyAvroRpcClient` and `ThriftRpcClient` implement the `RpcClient`
+interface. The client needs to create this object with the host and port of
+the target Flume agent, and can then use the `RpcClient` to send data into
+the agent. The following example shows how to use the Flume Client SDK API
+within a user's data-generating application:
+
+[source,java]
+----
+import java.nio.charset.Charset;
+import org.apache.flume.api.FlumeClientException;
+import org.apache.flume.api.RpcClient;
+import org.apache.flume.api.RpcClientFactory;
+import org.apache.flume.event.Event;
+import org.apache.flume.event.EventBuilder;
+
+public class MyApp {
+  public static void main(String[] args) {
+    MyRpcClientFacade client = new MyRpcClientFacade();
+    // Initialize client with the remote Flume agent's host and port
+    client.init("host.example.org", 41414);
+
+    // Send 10 events to the remote Flume agent. That agent should be
+    // configured to listen with an AvroSource.
+    String sampleData = "Hello Flume!";
+    for (int i = 0; i < 10; i++) {
+      client.sendDataToFlume(sampleData);
+    }
+
+    client.cleanUp();
+  }
+}
+
+class MyRpcClientFacade {
+  private RpcClient client;
+  private String hostname;
+  private int port;
+
+  public void init(String hostname, int port) {
+    // Setup the RPC connection
+    this.hostname = hostname;
+    this.port = port;
+    this.client = RpcClientFactory.getDefaultInstance(hostname, port);
+    // Use the following method to create a thrift client (instead of the above line):
+    // this.client = RpcClientFactory.getThriftInstance(hostname, port);
+  }
+
+  public void sendDataToFlume(String data) {
+    // Create a Flume Event object that encapsulates the sample data
+    Event event = EventBuilder.withBody(data, Charset.forName("UTF-8"));
+
+    // Send the event
+    try {
+      client.append(event);
+    } catch (FlumeClientException e) {
+      // clean up and recreate the client
+      client.close();
+      client = null;
+      client = RpcClientFactory.getDefaultInstance(hostname, port);
+      // Use the following method to create a thrift client (instead of the above line):
+      // this.client = RpcClientFactory.getThriftInstance(hostname, port);
+    }
+  }
+
+  public void cleanUp() {
+    // Close the RPC connection
+    client.close();
+  }
+
+}
+----
+
+The remote Flume agent needs to have an `AvroSource` (or a
+`ThriftSource` if you are using a Thrift client) listening on some port.
+Below is an example Flume agent configuration that's waiting for a connection
+from MyApp:
+
+[source,properties]
+----
+a1.channels = c1
+a1.sources = r1
+a1.sinks = k1
+
+a1.channels.c1.type = memory
+
+a1.sources.r1.channels = c1
+a1.sources.r1.type = avro
+# For using a thrift source set the following instead of the above line.
+# a1.source.r1.type = thrift
+a1.sources.r1.bind = 0.0.0.0
+a1.sources.r1.port = 41414
+
+a1.sinks.k1.channel = c1
+a1.sinks.k1.type = logger
+----
+
+For more flexibility, the default Flume client implementations
+(`NettyAvroRpcClient` and `ThriftRpcClient`) can be configured with these
+properties.
+The `avro` client type requires `flume-avro-client` on the classpath,
+and the `thrift` client type requires `flume-thrift-client`.
+
+[source,properties]
+----
+client.type = avro (or its alias default) or thrift
+
+hosts = h1                           # default client accepts only 1 host
+                                     # (additional hosts will be ignored)
+
+hosts.h1 = host1.example.org:41414   # host and port must both be specified
+                                     # (neither has a default)
+
+batch-size = 100                     # Must be >=1 (default: 100)
+
+connect-timeout = 20000              # Must be >=1000 (default: 20000)
+
+request-timeout = 20000              # Must be >=1000 (default: 20000)
+----
+
+
+[#secure-rpc-client-thrift]
+== Secure RPC client - Thrift
+
+As of Flume 1.6.0, Thrift source and sink supports kerberos based authentication.
+The client needs to use the getThriftInstance method of `SecureRpcClientFactory`
+to get hold of a `SecureThriftRpcClient`. `SecureThriftRpcClient` extends
+`ThriftRpcClient` which implements the `RpcClient` interface.
+The kerberos authentication module resides in `flume-auth` module
+which is required in classpath,
+when using the `SecureRpcClientFactory`.
+Both the client
+principal and the client keytab should be passed in as parameters through the
+properties and they reflect the credentials of the client to authenticate
+against the kerberos KDC. In addition, the server principal of the destination
+Thrift source to which this client is connecting to, should also be provided.
+The following example shows how to use the `SecureRpcClientFactory`
+within a user's data-generating application:
+
+[source,java]
+----
+import java.nio.charset.Charset;
+import java.util.Properties;
+import org.apache.flume.api.FlumeClientException;
+import org.apache.flume.api.RpcClient;
+import org.apache.flume.api.RpcClientConfigurationConstants;
+import org.apache.flume.client.thrift.SecureRpcClientFactory;
+import org.apache.flume.event.Event;
+import org.apache.flume.event.EventBuilder;
+
+public class MyApp {
+  public static void main(String[] args) {
+    MySecureRpcClientFacade client = new MySecureRpcClientFacade();
+    // Initialize client with the remote Flume agent's host, port
+    Properties props = new Properties();
+    props.setProperty(RpcClientConfigurationConstants.CONFIG_CLIENT_TYPE, "thrift");
+    props.setProperty("hosts", "h1");
+    props.setProperty("hosts.h1", "client.example.org"+":"+ String.valueOf(41414));
+
+    // Initialize client with the kerberos authentication related properties
+    props.setProperty("kerberos", "true");
+    props.setProperty("client-principal", "flumeclient/client.example.org@EXAMPLE.ORG");
+    props.setProperty("client-keytab", "/tmp/flumeclient.keytab");
+    props.setProperty("server-principal", "flume/server.example.org@EXAMPLE.ORG");
+    client.init(props);
+
+    // Send 10 events to the remote Flume agent. That agent should be
+    // configured to listen with an AvroSource.
+    String sampleData = "Hello Flume!";
+    for (int i = 0; i < 10; i++) {
+      client.sendDataToFlume(sampleData);
+    }
+
+    client.cleanUp();
+  }
+}
+
+class MySecureRpcClientFacade {
+  private RpcClient client;
+  private Properties properties;
+
+  public void init(Properties properties) {
+    // Setup the RPC connection
+    this.properties = properties;
+    // Create the ThriftSecureRpcClient instance by using SecureRpcClientFactory
+    this.client = SecureRpcClientFactory.getThriftInstance(properties);
+  }
+
+  public void sendDataToFlume(String data) {
+    // Create a Flume Event object that encapsulates the sample data
+    Event event = EventBuilder.withBody(data, Charset.forName("UTF-8"));
+
+    // Send the event
+    try {
+      client.append(event);
+    } catch (FlumeClientException e) {
+      // clean up and recreate the client
+      client.close();
+      client = null;
+      client = SecureRpcClientFactory.getThriftInstance(properties);
+    }
+  }
+
+  public void cleanUp() {
+    // Close the RPC connection
+    client.close();
+  }
+}
+----
+
+The remote `ThriftSource` should be started in kerberos mode.
+Below is an example Flume agent configuration that's waiting for a connection
+from MyApp:
+
+[source,properties]
+----
+a1.channels = c1
+a1.sources = r1
+a1.sinks = k1
+
+a1.channels.c1.type = memory
+
+a1.sources.r1.channels = c1
+a1.sources.r1.type = thrift
+a1.sources.r1.bind = 0.0.0.0
+a1.sources.r1.port = 41414
+a1.sources.r1.kerberos = true
+a1.sources.r1.agent-principal = flume/server.example.org@EXAMPLE.ORG
+a1.sources.r1.agent-keytab = /tmp/flume.keytab
+
+
+a1.sinks.k1.channel = c1
+a1.sinks.k1.type = logger
+----
+
+
+[#embedded-agent]
+== Embedded agent
+
+Flume has an embedded agent api which allows users to embed an agent in their
+application. This agent is meant to be lightweight and as such not all
+sources, sinks, and channels are allowed. Specifically the source used
+is a special embedded source and events should be send to the source
+via the put, putAll methods on the EmbeddedAgent object. Only File Channel
+and Memory Channel are allowed as channels while Avro Sink is the only
+supported sink. Interceptors are also supported by the embedded agent.
+
+Note: The embedded agent has a dependency on hadoop-core.jar.
+
+Configuration of an Embedded Agent is similar to configuration of a
+full Agent. The following is an exhaustive list of configration options:
+
+Required properties are in *bold*.
+
+[cols=",,",options="header",]
+|===
+|Property Name |Default |Description
+|source.type |embedded |The only available source is the embedded source.
+|*channel.type* a|
+--::
+  to MemoryChannel
+
+a|
+Either `memory` or `file` which correspond::
+  and FileChannel respectively.
+
+|channel.++*++ |-- |Configuration options for the channel type requested,
+|se |e MemoryChannel or |FileChannel user guide for an exhaustive list.
+|*sinks* |-- |List of sink names
+|*sink.type* |-- |Property name must match a name in the list of sinks.
+|Va |lue must be ++``++avro |++``++
+|sink.++*++ |-- |Configuration options for the sink.
+|Se |e AvroSink user gu |ide for an exhaustive list,
+|ho |wever note AvroSin |k requires at least hostname and port.
+|*processor.type* a|
+--::
+  to FailoverS
+
+|Either `failover` or `load++_++balance` which correspond
+inksProcessor and LoadBalancingSinkProcessor respectively.
+|processor.++*++ |-- |Configuration options for the sink processor selected.
+|Se |e FailoverSinksPro |cessor and LoadBalancingSinkProcessor
+|us |er guide for an ex |haustive list.
+|source.interceptors |-- |Space-separated list of interceptors
+|source.interceptors.++*++ |-- |Configuration options for individual interceptors
+|sp |ecified in the sou |rce.interceptors property
+|===
+
+Below is an example of how to use the agent:
+
+[source,java]
+----
+Map<String, String> properties = new HashMap<String, String>();
+properties.put("channel.type", "memory");
+properties.put("channel.capacity", "200");
+properties.put("sinks", "sink1 sink2");
+properties.put("sink1.type", "avro");
+properties.put("sink2.type", "avro");
+properties.put("sink1.hostname", "collector1.apache.org");
+properties.put("sink1.port", "5564");
+properties.put("sink2.hostname", "collector2.apache.org");
+properties.put("sink2.port",  "5565");
+properties.put("processor.type", "load_balance");
+properties.put("source.interceptors", "i1");
+properties.put("source.interceptors.i1.type", "static");
+properties.put("source.interceptors.i1.key", "key1");
+properties.put("source.interceptors.i1.value", "value1");
+
+EmbeddedAgent agent = new EmbeddedAgent("myagent");
+
+agent.configure(properties);
+agent.start();
+
+List<Event> events = Lists.newArrayList();
+
+events.add(event);
+events.add(event);
+events.add(event);
+events.add(event);
+
+agent.putAll(events);
+
+...
+
+agent.stop();
+----
