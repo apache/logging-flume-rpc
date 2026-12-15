@@ -22,7 +22,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
@@ -61,11 +60,10 @@ import org.apache.thrift.TException;
 import org.apache.thrift.protocol.TBinaryProtocol;
 import org.apache.thrift.protocol.TCompactProtocol;
 import org.apache.thrift.protocol.TProtocolFactory;
-import org.apache.thrift.server.TNonblockingServer;
 import org.apache.thrift.server.TServer;
 import org.apache.thrift.server.TThreadPoolServer;
+import org.apache.thrift.server.TThreadedSelectorServer;
 import org.apache.thrift.transport.TNonblockingServerSocket;
-import org.apache.thrift.transport.TNonblockingServerTransport;
 import org.apache.thrift.transport.TSSLTransportFactory;
 import org.apache.thrift.transport.TSaslServerTransport;
 import org.apache.thrift.transport.TServerSocket;
@@ -104,7 +102,7 @@ public class ThriftSource extends SslContextAwareAbstractSource implements Confi
 
     private Integer port;
     private String bindAddress;
-    private int maxThreads = 0;
+    private Integer maxThreads;
     private SourceCounter sourceCounter;
     private TServer server;
     private ExecutorService servingExecutor;
@@ -123,8 +121,8 @@ public class ThriftSource extends SslContextAwareAbstractSource implements Confi
         Preconditions.checkNotNull(bindAddress, "Bind address must be specified " + "for Thrift Source.");
 
         try {
-            maxThreads = context.getInteger(CONFIG_THREADS, 0);
-            maxThreads = (maxThreads <= 0) ? Integer.MAX_VALUE : maxThreads;
+            // If not set, the default of the Thrift server applies.
+            maxThreads = context.getInteger(CONFIG_THREADS);
         } catch (NumberFormatException e) {
             logger.warn("Thrift source\'s \"threads\" property must specify an " + "integer value: "
                     + context.getString(CONFIG_THREADS));
@@ -146,6 +144,17 @@ public class ThriftSource extends SslContextAwareAbstractSource implements Confi
         principal = context.getString(AGENT_PRINCIPAL);
         String keytab = context.getString(AGENT_KEYTAB);
         enableKerberos = context.getBoolean(KERBEROS_KEY, false);
+        if (maxThreads != null) {
+            if (isSslEnabled() || enableKerberos) {
+                Preconditions.checkArgument(
+                        maxThreads > 0,
+                        "Thrift source's \"threads\" property must be positive with SSL or Kerberos: %s",
+                        maxThreads);
+            } else {
+                Preconditions.checkArgument(
+                        maxThreads >= 0, "Thrift source's \"threads\" property must be nonnegative: %s", maxThreads);
+            }
+        }
         this.flumeAuth = FlumeAuthenticationUtil.getAuthenticator(principal, keytab);
         if (enableKerberos) {
             if (!flumeAuth.isAuthenticated()) {
@@ -160,13 +169,8 @@ public class ThriftSource extends SslContextAwareAbstractSource implements Confi
     public void start() {
         logger.info("Starting thrift source");
 
-        // create the server
-        server = getTThreadedSelectorServer();
-
-        // if in ssl mode or if SelectorServer is unavailable
-        if (server == null) {
-            server = getTThreadPoolServer();
-        }
+        // TThreadedSelectorServer does not support SSL or Kerberos
+        server = isSslEnabled() || enableKerberos ? getTThreadPoolServer() : getTThreadedSelectorServer();
 
         servingExecutor = Executors.newSingleThreadExecutor(new ThreadFactoryBuilder()
                 .setNameFormat("Flume Thrift Source I/O Boss")
@@ -246,48 +250,25 @@ public class ThriftSource extends SslContextAwareAbstractSource implements Confi
     }
 
     private TServer getTThreadedSelectorServer() {
-        if (isSslEnabled() || enableKerberos) {
-            return null;
-        }
-        Class<?> serverClass;
-        Class<?> argsClass;
-        TServer.AbstractServerArgs args;
         try {
-            serverClass = Class.forName("org.apache.thrift" + ".server.TThreadedSelectorServer");
-            argsClass = Class.forName("org.apache.thrift" + ".server.TThreadedSelectorServer$Args");
-
-            TServerTransport serverTransport = new TNonblockingServerSocket(new InetSocketAddress(bindAddress, port));
-
-            ExecutorService sourceService;
-            ThreadFactory threadFactory = new ThreadFactoryBuilder()
-                    .setNameFormat("Flume Thrift IPC Thread %d")
-                    .build();
-            if (maxThreads == 0) {
-                sourceService = Executors.newCachedThreadPool(threadFactory);
-            } else {
-                sourceService = Executors.newFixedThreadPool(maxThreads, threadFactory);
+            TNonblockingServerSocket serverTransport =
+                    new TNonblockingServerSocket(new InetSocketAddress(bindAddress, port));
+            TThreadedSelectorServer.Args args = new TThreadedSelectorServer.Args(serverTransport);
+            if (maxThreads != null) {
+                args.workerThreads(maxThreads);
             }
-            args = (TNonblockingServer.AbstractNonblockingServerArgs)
-                    argsClass.getConstructor(TNonblockingServerTransport.class).newInstance(serverTransport);
-            Method m = argsClass.getDeclaredMethod("executorService", ExecutorService.class);
-            m.invoke(args, sourceService);
-
+            // Without worker threads, the selector threads process the requests.
+            if (args.getWorkerThreads() > 0) {
+                ThreadFactory threadFactory = new ThreadFactoryBuilder()
+                        .setNameFormat("Flume Thrift IPC Thread %d")
+                        .build();
+                args.executorService(Executors.newFixedThreadPool(args.getWorkerThreads(), threadFactory));
+            }
             populateServerParams(args);
-
-            /*
-             * Both THsHaServer and TThreadedSelectorServer allows us to pass in
-             * the executor service to use - unfortunately the "executorService"
-             * method does not exist in the parent abstract Args class,
-             * so use reflection to pass the executor in.
-             *
-             */
-            server = (TServer) serverClass.getConstructor(argsClass).newInstance(args);
-        } catch (ClassNotFoundException e) {
-            return null;
+            return new TThreadedSelectorServer(args);
         } catch (Throwable ex) {
             throw new FlumeException("Cannot start Thrift Source.", ex);
         }
-        return server;
     }
 
     private TServer getTThreadPoolServer() {
@@ -298,7 +279,10 @@ public class ThriftSource extends SslContextAwareAbstractSource implements Confi
             serverTransport = getTServerTransport();
         }
         TThreadPoolServer.Args serverArgs = new TThreadPoolServer.Args(serverTransport);
-        serverArgs.maxWorkerThreads(maxThreads);
+        if (maxThreads != null) {
+            serverArgs.minWorkerThreads(Math.min(serverArgs.minWorkerThreads, maxThreads));
+            serverArgs.maxWorkerThreads(maxThreads);
+        }
         populateServerParams(serverArgs);
         return new TThreadPoolServer(serverArgs);
     }

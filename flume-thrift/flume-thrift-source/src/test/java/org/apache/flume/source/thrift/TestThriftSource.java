@@ -140,6 +140,51 @@ public class TestThriftSource {
         System.clearProperty("javax.net.ssl.keyStoreType");
     }
 
+    @Test
+    public void testAppendSSLWithThreads() throws Exception {
+        Context context = new Context();
+        channel.configure(context);
+        configureSource();
+
+        context.put(ThriftSource.CONFIG_BIND, "0.0.0.0");
+        context.put(ThriftSource.CONFIG_PORT, String.valueOf(port));
+        // Lower than the default minimum number of threads of TThreadPoolServer
+        context.put(ThriftSource.CONFIG_THREADS, "1");
+        context.put("ssl", "true");
+        context.put("keystore", "src/test/resources/keystorefile.jks");
+        context.put("keystore-password", "password");
+        context.put("keystore-type", "JKS");
+
+        Configurables.configure(source, context);
+
+        doAppendSSL();
+    }
+
+    @Test
+    public void testNegativeThreads() {
+        Context context = new Context();
+        context.put(ThriftSource.CONFIG_BIND, "0.0.0.0");
+        context.put(ThriftSource.CONFIG_PORT, String.valueOf(port));
+        context.put(ThriftSource.CONFIG_THREADS, "-1");
+
+        Assert.assertThrows(IllegalArgumentException.class, () -> Configurables.configure(source, context));
+    }
+
+    @Test
+    public void testSSLWithoutWorkerThreads() {
+        Context context = new Context();
+        context.put(ThriftSource.CONFIG_BIND, "0.0.0.0");
+        context.put(ThriftSource.CONFIG_PORT, String.valueOf(port));
+        // TThreadPoolServer requires at least one worker thread
+        context.put(ThriftSource.CONFIG_THREADS, "0");
+        context.put("ssl", "true");
+        context.put("keystore", "src/test/resources/keystorefile.jks");
+        context.put("keystore-password", "password");
+        context.put("keystore-type", "JKS");
+
+        Assert.assertThrows(IllegalArgumentException.class, () -> Configurables.configure(source, context));
+    }
+
     private void doAppendSSL() throws IOException {
         Properties sslprops = (Properties) props.clone();
         sslprops.put("ssl", "true");
@@ -171,6 +216,41 @@ public class TestThriftSource {
         configureSource();
         context.put(ThriftSource.CONFIG_BIND, "0.0.0.0");
         context.put(ThriftSource.CONFIG_PORT, String.valueOf(port));
+        Configurables.configure(source, context);
+        source.start();
+        for (int i = 0; i < 30; i++) {
+            client.append(EventBuilder.withBody(String.valueOf(i).getBytes()));
+        }
+        Transaction transaction = channel.getTransaction();
+        transaction.begin();
+
+        for (int i = 0; i < 30; i++) {
+            Event event = channel.take();
+            Assert.assertNotNull(event);
+            Assert.assertEquals(String.valueOf(i), new String(event.getBody()));
+        }
+        transaction.commit();
+        transaction.close();
+    }
+
+    @Test
+    public void testAppendWithThreads() throws Exception {
+        doAppendWithThreads("1");
+    }
+
+    @Test
+    public void testAppendWithoutWorkerThreads() throws Exception {
+        doAppendWithThreads("0");
+    }
+
+    private void doAppendWithThreads(String threads) throws Exception {
+        client = RpcClientFactory.getThriftInstance(props);
+        Context context = new Context();
+        channel.configure(context);
+        configureSource();
+        context.put(ThriftSource.CONFIG_BIND, "0.0.0.0");
+        context.put(ThriftSource.CONFIG_PORT, String.valueOf(port));
+        context.put(ThriftSource.CONFIG_THREADS, threads);
         Configurables.configure(source, context);
         source.start();
         for (int i = 0; i < 30; i++) {
