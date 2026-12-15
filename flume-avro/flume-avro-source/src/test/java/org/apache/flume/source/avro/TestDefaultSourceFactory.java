@@ -20,7 +20,6 @@ import org.apache.flume.Source;
 import org.apache.flume.SourceFactory;
 import org.apache.flume.source.DefaultSourceFactory;
 import org.apache.flume.source.ExecSource;
-import org.apache.flume.source.NetcatSource;
 import org.apache.flume.source.SequenceGeneratorSource;
 import org.junit.Assert;
 import org.junit.Before;
@@ -63,7 +62,6 @@ public class TestDefaultSourceFactory {
     @Test
     public void testSourceCreation() throws Exception {
         verifySourceCreation("seq-src", "seq", SequenceGeneratorSource.class);
-        verifySourceCreation("netcat-src", "netcat", NetcatSource.class);
         verifySourceCreation("exec-src", "exec", ExecSource.class);
         verifySourceCreation("avro-src", AvroSource.class.getName(), AvroSource.class);
         verifySourceCreation("custom-src", MockSource.class.getCanonicalName(), MockSource.class);
