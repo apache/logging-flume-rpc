@@ -121,139 +121,416 @@
 <div class="paragraph">
 <p>Listens on Avro port and receives events from external Avro client streams.
 When paired with the built-in Avro Sink on another (previous hop) Flume agent,
-it can create tiered collection topologies.
-Required properties are in <strong>bold</strong>.</p>
+it can create tiered collection topologies.</p>
 </div>
+<div class="sect2">
+<h3 id="avro-source-channels"><a class="anchor" href="#avro-source-channels"></a><code>channels</code></h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>channels</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of channel names</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>type</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The component type name, needs to be <code>avro</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>bind</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">hostname or IP address to listen on</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>port</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Port # to bind to</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">threads</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum number of worker threads to spawn</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">selector.type</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">selector.*</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">interceptors</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of interceptors</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">interceptors.*</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">compression-type</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">This can be "none" or "deflate". The compression-type must match the compression-type of matching AvroSource</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ssl</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Set this to true to enable SSL encryption. If SSL is enabled,
-you must also specify a "keystore" and a "keystore-password",
-either through component level parameters (see below)
-or as global SSL parameters (see <a href="/flume/2.x/FlumeUserGuide.html#ssltls-support">SSL/TLS support</a> section).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keystore</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">This is the path to a Java keystore file.
-If not specified here, then the global keystore will be used
-(if defined, otherwise configuration error).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keystore-password</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The password for the Java keystore.
-If not specified here, then the global keystore password will be used
-(if defined, otherwise configuration error).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keystore-type</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">JKS</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The type of the Java keystore. This can be "JKS" or "PKCS12".
-If not specified here, then the global keystore type will be used
-(if defined, otherwise the default is JKS).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">exclude-protocols</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">SSLv3</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of SSL/TLS protocols to exclude.
-SSLv3 will always be excluded in addition to the protocols specified.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">include-protocols</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of SSL/TLS protocols to include.
-The enabled protocols will be the included protocols without the excluded protocols.
-If included-protocols is empty, it includes every supported protocols.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">exclude-cipher-suites</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of cipher suites to exclude.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">include-cipher-suites</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of cipher suites to include.
-The enabled cipher suites will be the included cipher suites without the excluded cipher suites.
-If included-cipher-suites is empty, it includes every supported cipher suites.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ipFilter</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Set this to true to enable ipFiltering for netty</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ipFilterRules</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Define N netty ipFilter pattern rules with this config.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="avro-source-type"><a class="anchor" href="#avro-source-type"></a><code>type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The component type name, needs to be <code>avro</code></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-bind"><a class="anchor" href="#avro-source-bind"></a><code>bind</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>hostname or IP address to listen on</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-port"><a class="anchor" href="#avro-source-port"></a><code>port</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Port # to bind to</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-threads"><a class="anchor" href="#avro-source-threads"></a><code>threads</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Maximum number of worker threads to spawn</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-selector-type"><a class="anchor" href="#avro-source-selector-type"></a><code>selector.type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="avro-source-selector-wildcard"><a class="anchor" href="#avro-source-selector-wildcard"></a><code>selector.*</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">prefix</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Prefix for the properties of the channel selector.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-interceptors"><a class="anchor" href="#avro-source-interceptors"></a><code>interceptors</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of interceptors</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-interceptors-wildcard"><a class="anchor" href="#avro-source-interceptors-wildcard"></a><code>interceptors.*</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">prefix</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Prefix for the properties of the interceptors.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-compression-type"><a class="anchor" href="#avro-source-compression-type"></a><code>compression-type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enum (<code>none</code>, <code>deflate</code>)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>none</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This can be "none" or "deflate".
+The compression-type must match the compression-type of matching AvroSource</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-ssl"><a class="anchor" href="#avro-source-ssl"></a><code>ssl</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Set this to true to enable SSL encryption.
+If SSL is enabled, you must also specify a <a href="#avro-source-keystore"><code>keystore</code></a> and a <a href="#avro-source-keystore-password"><code>keystore-password</code></a>,
+either through component level parameters (see below)
+or as global SSL parameters (see <a href="/flume/2.x/FlumeUserGuide.html#ssltls-support">SSL/TLS support</a> section).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-keystore"><a class="anchor" href="#avro-source-keystore"></a><code>keystore</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">path</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This is the path to a Java keystore file.
+If not specified here, then the global keystore will be used
+(if defined, otherwise configuration error).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-keystore-password"><a class="anchor" href="#avro-source-keystore-password"></a><code>keystore-password</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The password for the Java keystore.
+If not specified here, then the global keystore password will be used
+(if defined, otherwise configuration error).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-keystore-type"><a class="anchor" href="#avro-source-keystore-type"></a><code>keystore-type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JKS</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The type of the Java keystore.
+This can be "JKS" or "PKCS12".
+If not specified here, then the global keystore type will be used
+(if defined, otherwise the default is JKS).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-exclude-protocols"><a class="anchor" href="#avro-source-exclude-protocols"></a><code>exclude-protocols</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SSLv3</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of SSL/TLS protocols to exclude.
+SSLv3 will always be excluded in addition to the protocols specified.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-include-protocols"><a class="anchor" href="#avro-source-include-protocols"></a><code>include-protocols</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of SSL/TLS protocols to include.
+The enabled protocols will be the included protocols without the excluded protocols.
+If included-protocols is empty, it includes every supported protocols.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-exclude-cipher-suites"><a class="anchor" href="#avro-source-exclude-cipher-suites"></a><code>exclude-cipher-suites</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of cipher suites to exclude.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-include-cipher-suites"><a class="anchor" href="#avro-source-include-cipher-suites"></a><code>include-cipher-suites</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of cipher suites to include.
+The enabled cipher suites will be the included cipher suites without the excluded cipher suites.
+If included-cipher-suites is empty, it includes every supported cipher suites.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-ipFilter"><a class="anchor" href="#avro-source-ipFilter"></a><code>ipFilter</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Set this to true to enable ipFiltering for netty</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-ipFilterRules"><a class="anchor" href="#avro-source-ipFilterRules"></a><code>ipFilterRules</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Define N netty ipFilter pattern rules with this config.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-source-examples"><a class="anchor" href="#avro-source-examples"></a>Examples</h3>
 <div class="paragraph">
 <p>Example for agent named a1:</p>
 </div>
@@ -340,6 +617,7 @@ This will deny the client on localhost be allow clients from any other ip "deny:
 </div>
 </div>
 </div>
+</div>
 <div class="sect1">
 <h2 id="thrift-source"><a class="anchor" href="#thrift-source"></a>Thrift Source</h2>
 <div class="sectionbody">
@@ -349,138 +627,412 @@ When paired with the built-in ThriftSink on another (previous hop) Flume agent,
 it can create tiered collection topologies.
 Thrift source can be configured to start in secure mode by enabling kerberos authentication.
 agent-principal and agent-keytab are the properties used by the
-Thrift source to authenticate to the kerberos KDC.
-Required properties are in <strong>bold</strong>.</p>
+Thrift source to authenticate to the kerberos KDC.</p>
 </div>
+<div class="sect2">
+<h3 id="thrift-source-channels"><a class="anchor" href="#thrift-source-channels"></a><code>channels</code></h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>channels</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of channel names</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>type</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The component type name, needs to be <code>thrift</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>bind</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">hostname or IP address to listen on</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>port</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Port # to bind to</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">threads</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum number of worker threads to spawn</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">selector.type</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">selector.*</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">interceptors</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space separated list of interceptors</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">interceptors.*</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ssl</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Set this to true to enable SSL encryption. If SSL is enabled,
-you must also specify a "keystore" and a "keystore-password",
-either through component level parameters (see below)
-or as global SSL parameters (see <a href="/flume/2.x/FlumeUserGuide.html#ssltls-support">SSL/TLS support</a> section)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keystore</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">This is the path to a Java keystore file.
-If not specified here, then the global keystore will be used
-(if defined, otherwise configuration error).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keystore-password</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The password for the Java keystore.
-If not specified here, then the global keystore password will be used
-(if defined, otherwise configuration error).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keystore-type</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">JKS</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The type of the Java keystore. This can be "JKS" or "PKCS12".
-If not specified here, then the global keystore type will be used
-(if defined, otherwise the default is JKS).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">exclude-protocols</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">SSLv3</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of SSL/TLS protocols to exclude.
-SSLv3 will always be excluded in addition to the protocols specified.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">include-protocols</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of SSL/TLS protocols to include.
-The enabled protocols will be the included protocols without the excluded protocols.
-If included-protocols is empty, it includes every supported protocols.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">exclude-cipher-suites</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of cipher suites to exclude.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">include-cipher-suites</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of cipher suites to include.
-The enabled cipher suites will be the included cipher suites without the excluded cipher suites.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">kerberos</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Set to true to enable kerberos authentication. In kerberos mode, agent-principal and agent-keytab are required for successful authentication. The Thrift source in secure mode, will accept connections only from Thrift clients that have kerberos enabled and are successfully authenticated to the kerberos KDC.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">agent-principal</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The kerberos principal used by the Thrift Source to authenticate to the kerberos KDC.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">agent-keytab</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The keytab location used by the Thrift Source in combination with the agent-principal to authenticate to the kerberos KDC.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-type"><a class="anchor" href="#thrift-source-type"></a><code>type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The component type name, needs to be <code>thrift</code></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-bind"><a class="anchor" href="#thrift-source-bind"></a><code>bind</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>hostname or IP address to listen on</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-port"><a class="anchor" href="#thrift-source-port"></a><code>port</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Port # to bind to</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-threads"><a class="anchor" href="#thrift-source-threads"></a><code>threads</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Maximum number of worker threads to spawn</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-selector-type"><a class="anchor" href="#thrift-source-selector-type"></a><code>selector.type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-selector-wildcard"><a class="anchor" href="#thrift-source-selector-wildcard"></a><code>selector.*</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">prefix</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Prefix for the properties of the channel selector.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-interceptors"><a class="anchor" href="#thrift-source-interceptors"></a><code>interceptors</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space separated list of interceptors</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-interceptors-wildcard"><a class="anchor" href="#thrift-source-interceptors-wildcard"></a><code>interceptors.*</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">prefix</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Prefix for the properties of the interceptors.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-ssl"><a class="anchor" href="#thrift-source-ssl"></a><code>ssl</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Set this to true to enable SSL encryption.
+If SSL is enabled, you must also specify a <a href="#thrift-source-keystore"><code>keystore</code></a> and a <a href="#thrift-source-keystore-password"><code>keystore-password</code></a>,
+either through component level parameters (see below)
+or as global SSL parameters (see <a href="/flume/2.x/FlumeUserGuide.html#ssltls-support">SSL/TLS support</a> section)</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-keystore"><a class="anchor" href="#thrift-source-keystore"></a><code>keystore</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">path</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This is the path to a Java keystore file.
+If not specified here, then the global keystore will be used
+(if defined, otherwise configuration error).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-keystore-password"><a class="anchor" href="#thrift-source-keystore-password"></a><code>keystore-password</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The password for the Java keystore.
+If not specified here, then the global keystore password will be used
+(if defined, otherwise configuration error).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-keystore-type"><a class="anchor" href="#thrift-source-keystore-type"></a><code>keystore-type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JKS</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The type of the Java keystore.
+This can be "JKS" or "PKCS12".
+If not specified here, then the global keystore type will be used
+(if defined, otherwise the default is JKS).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-exclude-protocols"><a class="anchor" href="#thrift-source-exclude-protocols"></a><code>exclude-protocols</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SSLv3</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of SSL/TLS protocols to exclude.
+SSLv3 will always be excluded in addition to the protocols specified.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-include-protocols"><a class="anchor" href="#thrift-source-include-protocols"></a><code>include-protocols</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of SSL/TLS protocols to include.
+The enabled protocols will be the included protocols without the excluded protocols.
+If included-protocols is empty, it includes every supported protocols.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-exclude-cipher-suites"><a class="anchor" href="#thrift-source-exclude-cipher-suites"></a><code>exclude-cipher-suites</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of cipher suites to exclude.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-include-cipher-suites"><a class="anchor" href="#thrift-source-include-cipher-suites"></a><code>include-cipher-suites</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of cipher suites to include.
+The enabled cipher suites will be the included cipher suites without the excluded cipher suites.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-kerberos"><a class="anchor" href="#thrift-source-kerberos"></a><code>kerberos</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Set to true to enable kerberos authentication.
+In kerberos mode, <a href="#thrift-source-agent-principal"><code>agent-principal</code></a> and <a href="#thrift-source-agent-keytab"><code>agent-keytab</code></a> are required for successful authentication.
+The Thrift source in secure mode, will accept connections only from Thrift clients that have kerberos enabled and are successfully authenticated to the kerberos KDC.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-agent-principal"><a class="anchor" href="#thrift-source-agent-principal"></a><code>agent-principal</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The kerberos principal used by the Thrift Source to authenticate to the kerberos KDC.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-agent-keytab"><a class="anchor" href="#thrift-source-agent-keytab"></a><code>agent-keytab</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">path</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The keytab location used by the Thrift Source in combination with the <a href="#thrift-source-agent-principal"><code>agent-principal</code></a> to authenticate to the kerberos KDC.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-source-examples"><a class="anchor" href="#thrift-source-examples"></a>Examples</h3>
 <div class="paragraph">
 <p>Example for agent named a1:</p>
 </div>
@@ -546,6 +1098,7 @@ a1.sources.r1.port = 4141</code></pre>
 </div>
 </div>
 </div>
+</div>
 <div class="sect1">
 <h2 id="spooling-directory-source"><a class="anchor" href="#spooling-directory-source"></a>Spooling Directory Source</h2>
 <div class="sectionbody">
@@ -587,189 +1140,649 @@ directory.</p>
 cases in which events may be duplicated if certain downstream failures occur.
 This is consistent with the guarantees offered by other Flume components.</p>
 </div>
+<div class="sect2">
+<h3 id="spooling-directory-source-channels"><a class="anchor" href="#spooling-directory-source-channels"></a><code>channels</code></h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>channels</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of channel names</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>type</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The component type name, needs to be <code>spooldir</code>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>spoolDir</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The directory from which to read files from.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">fileSuffix</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">.COMPLETED</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Suffix to append to completely ingested files</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">deletePolicy</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">never</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">When to delete completed files: <code>never</code> or <code>immediate</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">fileHeader</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to add a header storing the absolute path filename.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">fileHeaderKey</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">file</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Header key to use when appending absolute path filename to event header.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">basenameHeader</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to add a header storing the basename of the file.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">basenameHeaderKey</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">basename</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Header Key to use when appending basename of file to event header.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">includePattern</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">^.*$</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Regular expression specifying which files to include.
-It can used together with <code>ignorePattern</code>.
-If a file matches both <code>ignorePattern</code> and <code>includePattern</code> regex,
-the file is ignored.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ignorePattern</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">^$</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Regular expression specifying which files to ignore (skip).
-It can used together with <code>includePattern</code>.
-If a file matches both <code>ignorePattern</code> and <code>includePattern</code> regex,
-the file is ignored.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">trackerDir</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">.flumespool</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Directory to store metadata related to processing of files.
-If this path is not an absolute path, then it is interpreted as relative to the spoolDir.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">trackingPolicy</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">rename</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The tracking policy defines how file processing is tracked. It can be "rename" or
-"tracker_dir". This parameter is only effective if the deletePolicy is "never".
-"rename" - After processing files they get renamed according to the fileSuffix parameter.
-"tracker_dir" - Files are not renamed but a new empty file is created in the trackerDir.
-The new tracker file name is derived from the ingested one plus the fileSuffix.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">consumeOrder</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">oldest</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">In which order files in the spooling directory will be consumed <code>oldest</code>,
-<code>youngest</code> and <code>random</code>. In case of <code>oldest</code> and <code>youngest</code>, the last modified
-time of the files will be used to compare the files. In case of a tie, the file
-with smallest lexicographical order will be consumed first. In case of <code>random</code> any
-file will be picked randomly. When using <code>oldest</code> and <code>youngest</code> the whole
-directory will be scanned to pick the oldest/youngest file, which might be slow if there
-are a large number of files, while using <code>random</code> may cause old files to be consumed
-very late if new files keep coming in the spooling directory.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">pollDelay</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Delay (in milliseconds) used when polling for new files.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">recursiveDirectorySearch</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Whether to monitor sub directories for new files to read.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">maxBackoff</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4000</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The maximum time (in millis) to wait between consecutive attempts to
-write to the channel(s) if the channel is full. The source will start at
-a low backoff and increase it exponentially each time the channel throws a
-ChannelException, up to the value specified by this parameter.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">batchSize</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Granularity at which to batch transfer to the channel</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">inputCharset</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">UTF-8</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Character set used by deserializers that treat the input file as text.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">decodeErrorPolicy</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FAIL</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">What to do when we see a non-decodable character in the input file.
-<code>FAIL</code>: Throw an exception and fail to parse the file.
-<code>REPLACE</code>: Replace the unparseable character with the "replacement character" char,
-typically Unicode U&#43;FFFD.
-<code>IGNORE</code>: Drop the unparseable character sequence.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">deserializer</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LINE</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Specify the deserializer used to parse the file into events.
-Defaults to parsing each line as an event. The class specified must implement
-<code>EventDeserializer.Builder</code>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">deserializer.*</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Varies per event deserializer.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">bufferMaxLines</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">(Obsolete) This option is now ignored.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">bufferMaxLineLength</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">(Deprecated) Maximum length of a line in the commit buffer. Use deserializer.maxLineLength instead.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">selector.type</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">replicating</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">replicating or multiplexing</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">selector.*</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Depends on the selector.type value</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">interceptors</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of interceptors</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">interceptors.*</p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-type"><a class="anchor" href="#spooling-directory-source-type"></a><code>type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The component type name, needs to be <code>spooldir</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-spoolDir"><a class="anchor" href="#spooling-directory-source-spoolDir"></a><code>spoolDir</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">path</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The directory from which to read files from.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-fileSuffix"><a class="anchor" href="#spooling-directory-source-fileSuffix"></a><code>fileSuffix</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.COMPLETED</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Suffix to append to completely ingested files</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-deletePolicy"><a class="anchor" href="#spooling-directory-source-deletePolicy"></a><code>deletePolicy</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enum (<code>never</code>, <code>immediate</code>)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>never</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>When to delete completed files: <code>never</code> or <code>immediate</code></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-fileHeader"><a class="anchor" href="#spooling-directory-source-fileHeader"></a><code>fileHeader</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Whether to add a header storing the absolute path filename.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-fileHeaderKey"><a class="anchor" href="#spooling-directory-source-fileHeaderKey"></a><code>fileHeaderKey</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>file</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Header key to use when appending absolute path filename to event header.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-basenameHeader"><a class="anchor" href="#spooling-directory-source-basenameHeader"></a><code>basenameHeader</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Whether to add a header storing the basename of the file.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-basenameHeaderKey"><a class="anchor" href="#spooling-directory-source-basenameHeaderKey"></a><code>basenameHeaderKey</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>basename</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Header Key to use when appending basename of file to event header.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-includePattern"><a class="anchor" href="#spooling-directory-source-includePattern"></a><code>includePattern</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">regular expression</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>^.*$</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Regular expression specifying which files to include.
+It can used together with <a href="#spooling-directory-source-ignorePattern"><code>ignorePattern</code></a>.
+If a file matches both <code>ignorePattern</code> and <code>includePattern</code> regex,
+the file is ignored.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-ignorePattern"><a class="anchor" href="#spooling-directory-source-ignorePattern"></a><code>ignorePattern</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">regular expression</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>^$</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Regular expression specifying which files to ignore (skip).
+It can used together with <a href="#spooling-directory-source-includePattern"><code>includePattern</code></a>.
+If a file matches both <code>ignorePattern</code> and <code>includePattern</code> regex,
+the file is ignored.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-trackerDir"><a class="anchor" href="#spooling-directory-source-trackerDir"></a><code>trackerDir</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">path</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.flumespool</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Directory to store metadata related to processing of files.
+If this path is not an absolute path, then it is interpreted as relative to the <a href="#spooling-directory-source-spoolDir"><code>spoolDir</code></a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-trackingPolicy"><a class="anchor" href="#spooling-directory-source-trackingPolicy"></a><code>trackingPolicy</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enum (<code>rename</code>, <code>tracker_dir</code>)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rename</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The tracking policy defines how file processing is tracked.
+It can be "rename" or "tracker_dir".
+This parameter is only effective if the <a href="#spooling-directory-source-deletePolicy"><code>deletePolicy</code></a> is "never".</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">"rename"</dt>
+<dd>
+<p>After processing files they get renamed according to the <a href="#spooling-directory-source-fileSuffix"><code>fileSuffix</code></a> parameter.</p>
+</dd>
+<dt class="hdlist1">"tracker_dir"</dt>
+<dd>
+<p>Files are not renamed but a new empty file is created in the <a href="#spooling-directory-source-trackerDir"><code>trackerDir</code></a>.
+The new tracker file name is derived from the ingested one plus the fileSuffix.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-consumeOrder"><a class="anchor" href="#spooling-directory-source-consumeOrder"></a><code>consumeOrder</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enum (<code>oldest</code>, <code>youngest</code>, <code>random</code>)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oldest</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>In which order files in the spooling directory will be consumed <code>oldest</code>, <code>youngest</code> and <code>random</code>.
+In case of <code>oldest</code> and <code>youngest</code>, the last modified time of the files will be used to compare the files.
+In case of a tie, the file with smallest lexicographical order will be consumed first.
+In case of <code>random</code> any file will be picked randomly.
+When using <code>oldest</code> and <code>youngest</code> the whole directory will be scanned to pick the oldest/youngest file, which might be slow if there are a large number of files,
+while using <code>random</code> may cause old files to be consumed very late if new files keep coming in the spooling directory.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-pollDelay"><a class="anchor" href="#spooling-directory-source-pollDelay"></a><code>pollDelay</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code> (milliseconds)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>500</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Delay (in milliseconds) used when polling for new files.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-recursiveDirectorySearch"><a class="anchor" href="#spooling-directory-source-recursiveDirectorySearch"></a><code>recursiveDirectorySearch</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Whether to monitor sub directories for new files to read.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-maxBackoff"><a class="anchor" href="#spooling-directory-source-maxBackoff"></a><code>maxBackoff</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code> (milliseconds)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4000</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The maximum time (in millis) to wait between consecutive attempts to write to the channel(s) if the channel is full.
+The source will start at a low backoff and increase it exponentially each time the channel throws a ChannelException,
+up to the value specified by this parameter.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-batchSize"><a class="anchor" href="#spooling-directory-source-batchSize"></a><code>batchSize</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>100</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Granularity at which to batch transfer to the channel</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-inputCharset"><a class="anchor" href="#spooling-directory-source-inputCharset"></a><code>inputCharset</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code> (charset name)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UTF-8</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Character set used by deserializers that treat the input file as text.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-decodeErrorPolicy"><a class="anchor" href="#spooling-directory-source-decodeErrorPolicy"></a><code>decodeErrorPolicy</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enum (<code>FAIL</code>, <code>REPLACE</code>, <code>IGNORE</code>)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FAIL</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>What to do when we see a non-decodable character in the input file.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>FAIL</code></dt>
+<dd>
+<p>Throw an exception and fail to parse the file.</p>
+</dd>
+<dt class="hdlist1"><code>REPLACE</code></dt>
+<dd>
+<p>Replace the unparseable character with the "replacement character" char, typically Unicode U&#43;FFFD.</p>
+</dd>
+<dt class="hdlist1"><code>IGNORE</code></dt>
+<dd>
+<p>Drop the unparseable character sequence.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-deserializer"><a class="anchor" href="#spooling-directory-source-deserializer"></a><code>deserializer</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LINE</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Specify the deserializer used to parse the file into events.
+Defaults to parsing each line as an event.
+The class specified must implement <code>EventDeserializer.Builder</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-deserializer-wildcard"><a class="anchor" href="#spooling-directory-source-deserializer-wildcard"></a><code>deserializer.*</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">prefix</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Varies per event deserializer.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-bufferMaxLines"><a class="anchor" href="#spooling-directory-source-bufferMaxLines"></a><code>bufferMaxLines</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>(Obsolete) This option is now ignored.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-bufferMaxLineLength"><a class="anchor" href="#spooling-directory-source-bufferMaxLineLength"></a><code>bufferMaxLineLength</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5000</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>(Deprecated) Maximum length of a line in the commit buffer.
+Use <a href="#line-deserializer-maxLineLength">deserializer.maxLineLength</a> instead.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-selector-type"><a class="anchor" href="#spooling-directory-source-selector-type"></a><code>selector.type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enum (<code>replicating</code>, <code>multiplexing</code>)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>replicating</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>replicating or multiplexing</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-selector-wildcard"><a class="anchor" href="#spooling-directory-source-selector-wildcard"></a><code>selector.*</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">prefix</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Depends on the <a href="#spooling-directory-source-selector-type"><code>selector.type</code></a> value</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-interceptors"><a class="anchor" href="#spooling-directory-source-interceptors"></a><code>interceptors</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of interceptors</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-interceptors-wildcard"><a class="anchor" href="#spooling-directory-source-interceptors-wildcard"></a><code>interceptors.*</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">prefix</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Prefix for the properties of the interceptors.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="spooling-directory-source-examples"><a class="anchor" href="#spooling-directory-source-examples"></a>Examples</h3>
 <div class="paragraph">
 <p>Example for an agent named agent-1:</p>
 </div>
@@ -834,6 +1847,7 @@ a1.sources.src-1.fileHeader = true</code></pre>
 </div>
 </div>
 </div>
+</div>
 <div class="sect2">
 <h3 id="_event_deserializers"><a class="anchor" href="#_event_deserializers"></a>Event Deserializers</h3>
 <div class="paragraph">
@@ -844,35 +1858,51 @@ a1.sources.src-1.fileHeader = true</code></pre>
 <div class="paragraph">
 <p>This deserializer generates one event per line of text input.</p>
 </div>
+<div class="sect4">
+<h5 id="line-deserializer-maxLineLength"><a class="anchor" href="#line-deserializer-maxLineLength"></a><code>deserializer.maxLineLength</code></h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">deserializer.maxLineLength</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum number of characters to include in a single event.
-If a line exceeds this length, it is truncated, and the
-remaining characters on the line will appear in a
-subsequent event.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">deserializer.outputCharset</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">UTF-8</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Charset to use for encoding events put into the channel.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>2048</code></p></td>
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>Maximum number of characters to include in a single event.
+If a line exceeds this length, it is truncated, and the remaining characters on the line will appear in a subsequent event.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="line-deserializer-outputCharset"><a class="anchor" href="#line-deserializer-outputCharset"></a><code>deserializer.outputCharset</code></h5>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code> (charset name)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UTF-8</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Charset to use for encoding events put into the channel.</p>
+</div>
+</div>
 </div>
 <div class="sect3">
 <h4 id="_avro"><a class="anchor" href="#_avro"></a>AVRO</h4>
@@ -890,65 +1920,81 @@ and retry from the most recent Avro container file sync point. To reduce
 potential event duplication in such a failure scenario, write sync markers more
 frequently in your Avro input files.</p>
 </div>
+<div class="sect4">
+<h5 id="avro-deserializer-schemaType"><a class="anchor" href="#avro-deserializer-schemaType"></a><code>deserializer.schemaType</code></h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">deserializer.schemaType</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">HASH</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">How the schema is represented. By default, or when the value <code>HASH</code>
-is specified, the Avro schema is hashed and
-the hash is stored in every event in the event header
-"flume.avro.schema.hash". If <code>LITERAL</code> is specified, the JSON-encoded
-schema itself is stored in every event in the event header
-"flume.avro.schema.literal". Using <code>LITERAL</code> mode is relatively
-inefficient compared to <code>HASH</code> mode.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enum (<code>HASH</code>, <code>LITERAL</code>)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>HASH</code></p></td>
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>How the schema is represented.
+By default, or when the value <code>HASH</code> is specified, the Avro schema is hashed and the hash is stored in every event in the event header "flume.avro.schema.hash".
+If <code>LITERAL</code> is specified, the JSON-encoded schema itself is stored in every event in the event header "flume.avro.schema.literal".
+Using <code>LITERAL</code> mode is relatively inefficient compared to <code>HASH</code> mode.</p>
+</div>
+</div>
 </div>
 <div class="sect3">
 <h4 id="_blobdeserializer"><a class="anchor" href="#_blobdeserializer"></a>BlobDeserializer</h4>
 <div class="paragraph">
 <p>This deserializer reads a Binary Large Object (BLOB) per event, typically one BLOB per file. For example a PDF or JPG file. Note that this approach is not suitable for very large objects because the entire BLOB is buffered in RAM.</p>
 </div>
+<div class="sect4">
+<h5 id="blob-deserializer-deserializer"><a class="anchor" href="#blob-deserializer-deserializer"></a><code>deserializer</code></h5>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>deserializer</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The FQCN of this class: <code>org.apache.flume.sink.solr.morphline.BlobDeserializer$Builder</code></p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">deserializer.maxBlobLength</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100000000</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The maximum number of bytes to read and buffer for a given request</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>The FQCN of this class: <code>org.apache.flume.sink.solr.morphline.BlobDeserializer$Builder</code></p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="blob-deserializer-maxBlobLength"><a class="anchor" href="#blob-deserializer-maxBlobLength"></a><code>deserializer.maxBlobLength</code></h5>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>100000000</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The maximum number of bytes to read and buffer for a given request</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -960,110 +2006,383 @@ inefficient compared to <code>HASH</code> mode.</p></td>
 <p>This sink forms one half of Flume&#8217;s tiered collection support. Flume events
 sent to this sink are turned into Avro events and sent to the configured
 hostname / port pair. The events are taken from the configured Channel in
-batches of the configured batch size.
-Required properties are in <strong>bold</strong>.</p>
+batches of the configured batch size.</p>
 </div>
+<div class="sect2">
+<h3 id="avro-sink-channel"><a class="anchor" href="#avro-sink-channel"></a><code>channel</code></h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>channel</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>type</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The component type name, needs to be <code>avro</code>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>hostname</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The hostname or IP address to bind to.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>port</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The port # to listen on.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">batch-size</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">number of event to batch together for send.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">connect-timeout</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">20000</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Amount of time (ms) to allow for the first (handshake) request.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">request-timeout</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">20000</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Amount of time (ms) to allow for requests after the first.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">reset-connection-interval</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Amount of time (s) before the connection to the next hop is reset. This will force the Avro Sink to reconnect to the next hop. This will allow the sink to connect to hosts behind a hardware load-balancer when news hosts are added without having to restart the agent.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">compression-type</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">This can be "none" or "deflate". The compression-type must match the compression-type of matching AvroSource</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">compression-level</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The level of compression to compress event. 0 = no compression and 1-9 is compression. The higher the number the more compression</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ssl</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Set to true to enable SSL for this AvroSink. When configuring SSL, you can optionally set a "truststore", "truststore-password", "truststore-type", and specify whether to "trust-all-certs".</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">trust-all-certs</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">If this is set to true, SSL server certificates for remote servers (Avro Sources) will not be checked. This should NOT be used in production because it makes it easier for an attacker to execute a man-in-the-middle attack and "listen in" on the encrypted connection.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">truststore</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The path to a custom Java truststore file. Flume uses the certificate authority information in this file to determine whether the remote Avro Source&#8217;s SSL authentication credentials should be trusted. If not specified, then the global keystore will be used. If the global keystore not specified either, then the default Java JSSE certificate authority files (typically "jssecacerts" or "cacerts" in the Oracle JRE) will be used.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">truststore-password</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The password for the truststore. If not specified, then the global keystore password will be used (if defined).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">truststore-type</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">JKS</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The type of the Java truststore. This can be "JKS" or other supported Java truststore type. If not specified, then the global keystore type will be used (if defined, otherwise the defautl is JKS).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">exclude-protocols</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">SSLv3</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of SSL/TLS protocols to exclude. SSLv3 will always be excluded in addition to the protocols specified.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">maxIoWorkers</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2 * the number of available processors in the machine</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The maximum number of I/O worker threads. This is configured on the NettyAvroRpcClient NioClientSocketChannelFactory.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-type"><a class="anchor" href="#avro-sink-type"></a><code>type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The component type name, needs to be <code>avro</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-hostname"><a class="anchor" href="#avro-sink-hostname"></a><code>hostname</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The hostname or IP address to bind to.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-port"><a class="anchor" href="#avro-sink-port"></a><code>port</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The port # to listen on.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-batch-size"><a class="anchor" href="#avro-sink-batch-size"></a><code>batch-size</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>100</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>number of event to batch together for send.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-connect-timeout"><a class="anchor" href="#avro-sink-connect-timeout"></a><code>connect-timeout</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>long</code> (milliseconds)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>20000</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Amount of time (ms) to allow for the first (handshake) request.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-request-timeout"><a class="anchor" href="#avro-sink-request-timeout"></a><code>request-timeout</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>long</code> (milliseconds)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>20000</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Amount of time (ms) to allow for requests after the first.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-reset-connection-interval"><a class="anchor" href="#avro-sink-reset-connection-interval"></a><code>reset-connection-interval</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code> (seconds)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>none</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Amount of time (s) before the connection to the next hop is reset.
+This will force the Avro Sink to reconnect to the next hop.
+This will allow the sink to connect to hosts behind a hardware load-balancer when news hosts are added without having to restart the agent.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-compression-type"><a class="anchor" href="#avro-sink-compression-type"></a><code>compression-type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enum (<code>none</code>, <code>deflate</code>)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>none</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This can be "none" or "deflate".
+The compression-type must match the compression-type of matching AvroSource</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-compression-level"><a class="anchor" href="#avro-sink-compression-level"></a><code>compression-level</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>6</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The level of compression to compress event.
+0 = no compression and 1-9 is compression.
+The higher the number the more compression</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-ssl"><a class="anchor" href="#avro-sink-ssl"></a><code>ssl</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Set to true to enable SSL for this AvroSink.
+When configuring SSL, you can optionally set a <a href="#avro-sink-truststore"><code>truststore</code></a>, <a href="#avro-sink-truststore-password"><code>truststore-password</code></a>, <a href="#avro-sink-truststore-type"><code>truststore-type</code></a>, and specify whether to <a href="#avro-sink-trust-all-certs"><code>trust-all-certs</code></a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-trust-all-certs"><a class="anchor" href="#avro-sink-trust-all-certs"></a><code>trust-all-certs</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>If this is set to true, SSL server certificates for remote servers (Avro Sources) will not be checked.
+This should NOT be used in production because it makes it easier for an attacker to execute a man-in-the-middle attack and "listen in" on the encrypted connection.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-truststore"><a class="anchor" href="#avro-sink-truststore"></a><code>truststore</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">path</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The path to a custom Java truststore file.
+Flume uses the certificate authority information in this file to determine whether the remote Avro Source&#8217;s SSL authentication credentials should be trusted.
+If not specified, then the global keystore will be used.
+If the global keystore not specified either, then the default Java JSSE certificate authority files (typically "jssecacerts" or "cacerts" in the Oracle JRE) will be used.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-truststore-password"><a class="anchor" href="#avro-sink-truststore-password"></a><code>truststore-password</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The password for the truststore.
+If not specified, then the global keystore password will be used (if defined).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-truststore-type"><a class="anchor" href="#avro-sink-truststore-type"></a><code>truststore-type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JKS</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The type of the Java truststore.
+This can be "JKS" or other supported Java truststore type.
+If not specified, then the global keystore type will be used (if defined, otherwise the defautl is JKS).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-exclude-protocols"><a class="anchor" href="#avro-sink-exclude-protocols"></a><code>exclude-protocols</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SSLv3</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of SSL/TLS protocols to exclude.
+SSLv3 will always be excluded in addition to the protocols specified.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-maxIoWorkers"><a class="anchor" href="#avro-sink-maxIoWorkers"></a><code>maxIoWorkers</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Ignored: the Avro client only logs a warning when this property is set.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="avro-sink-examples"><a class="anchor" href="#avro-sink-examples"></a>Examples</h3>
 <div class="paragraph">
 <p>Example for agent named a1:</p>
 </div>
@@ -1129,6 +2448,7 @@ a1.sinks.k1.port = 4545</code></pre>
 </div>
 </div>
 </div>
+</div>
 <div class="sect1">
 <h2 id="thrift-sink"><a class="anchor" href="#thrift-sink"></a>Thrift Sink</h2>
 <div class="sectionbody">
@@ -1143,110 +2463,349 @@ batches of the configured batch size.</p>
 To communicate with a Thrift source started in secure mode, the Thrift sink should also
 operate in secure mode. client-principal and client-keytab are the properties used by the
 Thrift sink to authenticate to the kerberos KDC. The server-principal represents the
-principal of the Thrift source this sink is configured to connect to in secure mode.
-Required properties are in <strong>bold</strong>.</p>
+principal of the Thrift source this sink is configured to connect to in secure mode.</p>
 </div>
+<div class="sect2">
+<h3 id="thrift-sink-channel"><a class="anchor" href="#thrift-sink-channel"></a><code>channel</code></h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>channel</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>type</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The component type name, needs to be <code>thrift</code>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>hostname</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The hostname or IP address to bind to.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>port</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The port # to listen on.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">batch-size</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">number of event to batch together for send.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">connect-timeout</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">20000</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Amount of time (ms) to allow for the first (handshake) request.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">request-timeout</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">20000</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Amount of time (ms) to allow for requests after the first.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">connection-reset-interval</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Amount of time (s) before the connection to the next hop is reset. This will force the Thrift Sink to reconnect to the next hop. This will allow the sink to connect to hosts behind a hardware load-balancer when news hosts are added without having to restart the agent.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ssl</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Set to true to enable SSL for this ThriftSink. When configuring SSL, you can optionally set a "truststore", "truststore-password" and "truststore-type"</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">truststore</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The path to a custom Java truststore file. Flume uses the certificate authority information in this file to determine whether the remote Thrift Source&#8217;s SSL authentication credentials should be trusted. If not specified, then the global keystore will be used. If the global keystore not specified either, then the default Java JSSE certificate authority files (typically "jssecacerts" or "cacerts" in the Oracle JRE) will be used.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">truststore-password</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The password for the truststore. If not specified, then the global keystore password will be used (if defined).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">truststore-type</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">JKS</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The type of the Java truststore. This can be "JKS" or other supported Java truststore type. If not specified, then the global keystore type will be used (if defined, otherwise the defautl is JKS).</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">exclude-protocols</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">SSLv3</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Space-separated list of SSL/TLS protocols to exclude</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">kerberos</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Set to true to enable kerberos authentication. In kerberos mode, client-principal, client-keytab and server-principal are required for successful authentication and communication to a kerberos enabled Thrift Source.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">client-principal</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The kerberos principal used by the Thrift Sink to authenticate to the kerberos KDC.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">client-keytab</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">—-</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The keytab location used by the Thrift Sink in combination with the client-principal to authenticate to the kerberos KDC.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">server-principal</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The kerberos principal of the Thrift Source to which the Thrift Sink is configured to connect to.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-type"><a class="anchor" href="#thrift-sink-type"></a><code>type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The component type name, needs to be <code>thrift</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-hostname"><a class="anchor" href="#thrift-sink-hostname"></a><code>hostname</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The hostname or IP address to bind to.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-port"><a class="anchor" href="#thrift-sink-port"></a><code>port</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Required</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The port # to listen on.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-batch-size"><a class="anchor" href="#thrift-sink-batch-size"></a><code>batch-size</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>100</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>number of event to batch together for send.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-request-timeout"><a class="anchor" href="#thrift-sink-request-timeout"></a><code>request-timeout</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>long</code> (milliseconds)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>20000</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Amount of time (ms) to allow for requests after the first.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-reset-connection-interval"><a class="anchor" href="#thrift-sink-reset-connection-interval"></a><code>reset-connection-interval</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code> (seconds)</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>none</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Amount of time (s) before the connection to the next hop is reset.
+This will force the Thrift Sink to reconnect to the next hop.
+This will allow the sink to connect to hosts behind a hardware load-balancer when news hosts are added without having to restart the agent.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-ssl"><a class="anchor" href="#thrift-sink-ssl"></a><code>ssl</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Set to true to enable SSL for this ThriftSink.
+When configuring SSL, you can optionally set a <a href="#thrift-sink-truststore"><code>truststore</code></a>, <a href="#thrift-sink-truststore-password"><code>truststore-password</code></a> and <a href="#thrift-sink-truststore-type"><code>truststore-type</code></a></p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-truststore"><a class="anchor" href="#thrift-sink-truststore"></a><code>truststore</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">path</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The path to a custom Java truststore file.
+Flume uses the certificate authority information in this file to determine whether the remote Thrift Source&#8217;s SSL authentication credentials should be trusted.
+If not specified, then the global keystore will be used.
+If the global keystore not specified either, then the default Java JSSE certificate authority files (typically "jssecacerts" or "cacerts" in the Oracle JRE) will be used.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-truststore-password"><a class="anchor" href="#thrift-sink-truststore-password"></a><code>truststore-password</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The password for the truststore.
+If not specified, then the global keystore password will be used (if defined).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-truststore-type"><a class="anchor" href="#thrift-sink-truststore-type"></a><code>truststore-type</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JKS</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The type of the Java truststore.
+This can be "JKS" or other supported Java truststore type.
+If not specified, then the global keystore type will be used (if defined, otherwise the defautl is JKS).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-exclude-protocols"><a class="anchor" href="#thrift-sink-exclude-protocols"></a><code>exclude-protocols</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">space-separated list of <code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SSLv3</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Space-separated list of SSL/TLS protocols to exclude</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-kerberos"><a class="anchor" href="#thrift-sink-kerberos"></a><code>kerberos</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Set to true to enable kerberos authentication.
+In kerberos mode, <a href="#thrift-sink-client-principal"><code>client-principal</code></a>, <a href="#thrift-sink-client-keytab"><code>client-keytab</code></a> and <a href="#thrift-sink-server-principal"><code>server-principal</code></a> are required for successful authentication and communication to a kerberos enabled Thrift Source.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-client-principal"><a class="anchor" href="#thrift-sink-client-principal"></a><code>client-principal</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The kerberos principal used by the Thrift Sink to authenticate to the kerberos KDC.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-client-keytab"><a class="anchor" href="#thrift-sink-client-keytab"></a><code>client-keytab</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">path</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The keytab location used by the Thrift Sink in combination with the <a href="#thrift-sink-client-principal"><code>client-principal</code></a> to authenticate to the kerberos KDC.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-server-principal"><a class="anchor" href="#thrift-sink-server-principal"></a><code>server-principal</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The kerberos principal of the Thrift Source to which the Thrift Sink is configured to connect to.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thrift-sink-examples"><a class="anchor" href="#thrift-sink-examples"></a>Examples</h3>
 <div class="paragraph">
 <p>Example for agent named a1:</p>
 </div>
@@ -1312,6 +2871,7 @@ a1.sinks.k1.port = 4545</code></pre>
 </div>
 </div>
 </div>
+</div>
 <div class="sect1">
 <h2 id="flume-event-avro-event-serializer"><a class="anchor" href="#flume-event-avro-event-serializer"></a>"Flume Event" Avro Event Serializer</h2>
 <div class="sectionbody">
@@ -1328,32 +2888,53 @@ Flume events in the Avro RPC mechanism.</p>
 <div class="paragraph">
 <p>Configuration options are as follows:</p>
 </div>
+<div class="sect2">
+<h3 id="flume-event-avro-event-serializer-syncIntervalBytes"><a class="anchor" href="#flume-event-avro-event-serializer-syncIntervalBytes"></a><code>syncIntervalBytes</code></h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 33.3333%;">
-<col style="width: 33.3334%;">
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
 </colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Property Name</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">syncIntervalBytes</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2048000</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Avro sync interval, in approximate bytes.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">compressionCodec</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">null</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Avro compression codec. For supported codecs, see Avro&#8217;s CodecFactory docs.</p></td>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>2048000</code></p></td>
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>Avro sync interval, in approximate bytes.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flume-event-avro-event-serializer-compressionCodec"><a class="anchor" href="#flume-event-avro-event-serializer-compressionCodec"></a><code>compressionCodec</code></h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Type</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Default value</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>null</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Avro compression codec.
+For supported codecs, see Avro&#8217;s CodecFactory docs.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flume-event-avro-event-serializer-examples"><a class="anchor" href="#flume-event-avro-event-serializer-examples"></a>Examples</h3>
 <div class="paragraph">
 <p>Example for agent named a1:</p>
 </div>
@@ -1414,6 +2995,7 @@ a1.sinks.k1.serializer.compressionCodec = snappy</code></pre>
     }
   }
 }</code></pre>
+</div>
 </div>
 </div>
 </div>
