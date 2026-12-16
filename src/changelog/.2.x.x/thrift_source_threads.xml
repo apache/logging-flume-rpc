@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="https://logging.apache.org/xml/ns"
+       xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
+       type="changed">
+  <issue id="33" link="https://github.com/apache/logging-flume-rpc/pull/33"/>
+  <description format="asciidoc">Pass the `threads` property of the Thrift source to the Thrift server: use the defaults of the Thrift server when it is not set, process the requests on the selector threads when it is `0`, and reject negative values, or `0` with SSL or Kerberos</description>
+</entry>

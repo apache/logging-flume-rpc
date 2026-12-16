@@ -372,7 +372,25 @@ Port ++#++ to bind to
 | Type          | `int`
 |===
 
-Maximum number of worker threads to spawn
+Number of worker threads that process the requests.
+If not set, the defaults of the Thrift server apply.
+
+Without SSL and Kerberos::
+The number of worker threads
+(https://javadoc.io/doc/org.apache.thrift/libthrift/latest/org/apache/thrift/server/TThreadedSelectorServer.Args.html[`workerThreads`])
+of the
+https://javadoc.io/doc/org.apache.thrift/libthrift/latest/org/apache/thrift/server/TThreadedSelectorServer.html[`TThreadedSelectorServer`]
+of Thrift, 5 by default.
+With `0`, the selector threads process the requests.
+Must be nonnegative.
+
+With SSL or Kerberos::
+The maximum number of worker threads
+(https://javadoc.io/doc/org.apache.thrift/libthrift/latest/org/apache/thrift/server/TThreadPoolServer.Args.html[`maxWorkerThreads`])
+of the
+https://javadoc.io/doc/org.apache.thrift/libthrift/latest/org/apache/thrift/server/TThreadPoolServer.html[`TThreadPoolServer`]
+of Thrift, which uses one thread per connection, unlimited by default.
+Must be positive.
 
 [id=thrift-source-selector-type]
 === `selector.type`
