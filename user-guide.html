@@ -729,7 +729,31 @@ Thrift source to authenticate to the kerberos KDC.</p>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Maximum number of worker threads to spawn</p>
+<p>Number of worker threads that process the requests.
+If not set, the defaults of the Thrift server apply.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Without SSL and Kerberos</dt>
+<dd>
+<p>The number of worker threads
+(<a href="https://javadoc.io/doc/org.apache.thrift/libthrift/latest/org/apache/thrift/server/TThreadedSelectorServer.Args.html"><code>workerThreads</code></a>)
+of the
+<a href="https://javadoc.io/doc/org.apache.thrift/libthrift/latest/org/apache/thrift/server/TThreadedSelectorServer.html"><code>TThreadedSelectorServer</code></a>
+of Thrift, 5 by default.
+With <code>0</code>, the selector threads process the requests.
+Must be nonnegative.</p>
+</dd>
+<dt class="hdlist1">With SSL or Kerberos</dt>
+<dd>
+<p>The maximum number of worker threads
+(<a href="https://javadoc.io/doc/org.apache.thrift/libthrift/latest/org/apache/thrift/server/TThreadPoolServer.Args.html"><code>maxWorkerThreads</code></a>)
+of the
+<a href="https://javadoc.io/doc/org.apache.thrift/libthrift/latest/org/apache/thrift/server/TThreadPoolServer.html"><code>TThreadPoolServer</code></a>
+of Thrift, which uses one thread per connection, unlimited by default.
+Must be positive.</p>
+</dd>
+</dl>
 </div>
 </div>
 <div class="sect2">

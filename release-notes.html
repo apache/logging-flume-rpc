@@ -150,6 +150,9 @@
 <li>
 <p>Split <code>flume-rpc-thrift</code> into <code>flume-thrift-client</code>, <code>flume-thrift-source</code> and <code>flume-thrift-sink</code>, so Thrift clients only depend on <code>flume-sdk</code>. The classes move to the <code>org.apache.flume.client.thrift</code>, <code>org.apache.flume.source.thrift</code> and <code>org.apache.flume.sink.thrift</code> packages</p>
 </li>
+<li>
+<p>Pass the <code>threads</code> property of the Thrift source to the Thrift server: use the defaults of the Thrift server when it is not set, process the requests on the selector threads when it is <code>0</code>, and reject negative values, or <code>0</code> with SSL or Kerberos (<a href="https://github.com/apache/logging-flume-rpc/pull/33">33</a>)</p>
+</li>
 </ul>
 </div>
 </div>
