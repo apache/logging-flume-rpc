@@ -14,12 +14,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.apache.flume.client.thrift;
+package org.apache.flume.thrift.test;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.math.BigInteger;
+import java.net.InetAddress;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.KeyStore;
@@ -47,17 +48,17 @@ import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
 /**
  * Generates X.509 certificates and key stores for TLS tests.
  */
-final class X509Certificates {
+public final class X509Certificates {
 
-    static final String STORE_TYPE = "PKCS12";
-    static final String STORE_PASSWORD = "aStoreSecret";
+    public static final String STORE_TYPE = "PKCS12";
+    public static final String STORE_PASSWORD = "aStoreSecret";
 
     private static final String CA_DN = "CN=Test CA";
     private static final long MINUTE_IN_MILLIS = 60_000L;
     private static final long DAY_IN_MILLIS = 24 * 60 * MINUTE_IN_MILLIS;
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    static KeyPair generateKeyPair() {
+    public static KeyPair generateKeyPair() {
         try {
             KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
             generator.initialize(2048);
@@ -67,7 +68,7 @@ final class X509Certificates {
         }
     }
 
-    static X509Certificate generateCACertificate(KeyPair keyPair) throws Exception {
+    public static X509Certificate generateCACertificate(KeyPair keyPair) throws Exception {
         JcaX509v3CertificateBuilder builder = getCertificateBuilder(keyPair.getPublic(), CA_DN, true);
         builder.addExtension(Extension.keyUsage, true, new KeyUsage(KeyUsage.keyCertSign));
         return buildCertificate(builder, keyPair.getPrivate());
@@ -82,7 +83,7 @@ final class X509Certificates {
      * @param dnsName a DNS Subject Alternative Name, or {@code null} to omit it
      * @param ipAddress an IP address Subject Alternative Name, or {@code null} to omit it
      */
-    static X509Certificate generateServerCertificate(
+    public static X509Certificate generateServerCertificate(
             KeyPair keyPair, PrivateKey caKey, String subjectDn, String dnsName, String ipAddress) throws Exception {
         JcaX509v3CertificateBuilder builder = getCertificateBuilder(keyPair.getPublic(), subjectDn, false);
         builder.addExtension(
@@ -103,28 +104,75 @@ final class X509Certificates {
     }
 
     /**
+     * Writes a key store for a {@code localhost} server and a trust store with its CA.
+     *
+     * <p>The server certificate names {@code localhost} and the loopback address.</p>
+     *
+     * @param keyStoreFile the key store to create
+     * @param trustStoreFile the trust store to create
+     * @param type the type of both stores, for example {@code JKS}
+     * @param password the password of both stores and of the private key
+     */
+    public static void createLocalhostStores(File keyStoreFile, File trustStoreFile, String type, String password)
+            throws Exception {
+        KeyPair caKeyPair = generateKeyPair();
+        KeyPair serverKeyPair = generateKeyPair();
+        X509Certificate caCert = generateCACertificate(caKeyPair);
+        X509Certificate serverCert = generateServerCertificate(
+                serverKeyPair,
+                caKeyPair.getPrivate(),
+                "CN=localhost",
+                "localhost",
+                InetAddress.getLoopbackAddress().getHostAddress());
+        store(createKeyStore(type, password, serverKeyPair, serverCert, caCert), password, keyStoreFile);
+        store(createTrustStore(type, caCert), password, trustStoreFile);
+    }
+
+    /**
+     * Creates a key store of type {@link #STORE_TYPE} with a single private key entry.
+     */
+    public static KeyStore createKeyStore(KeyPair keyPair, X509Certificate... chain) throws Exception {
+        return createKeyStore(STORE_TYPE, STORE_PASSWORD, keyPair, chain);
+    }
+
+    /**
      * Creates a key store with a single private key entry.
      */
-    static KeyStore createKeyStore(KeyPair keyPair, X509Certificate... chain) throws Exception {
-        KeyStore keyStore = KeyStore.getInstance(STORE_TYPE);
+    public static KeyStore createKeyStore(String type, String password, KeyPair keyPair, X509Certificate... chain)
+            throws Exception {
+        KeyStore keyStore = KeyStore.getInstance(type);
         keyStore.load(null, null);
-        keyStore.setKeyEntry("key", keyPair.getPrivate(), STORE_PASSWORD.toCharArray(), (Certificate[]) chain);
+        keyStore.setKeyEntry("key", keyPair.getPrivate(), password.toCharArray(), (Certificate[]) chain);
         return keyStore;
+    }
+
+    /**
+     * Creates a trust store of type {@link #STORE_TYPE} with a single trusted certificate.
+     */
+    public static KeyStore createTrustStore(X509Certificate certificate) throws Exception {
+        return createTrustStore(STORE_TYPE, certificate);
     }
 
     /**
      * Creates a trust store with a single trusted certificate.
      */
-    static KeyStore createTrustStore(X509Certificate certificate) throws Exception {
-        KeyStore trustStore = KeyStore.getInstance(STORE_TYPE);
+    public static KeyStore createTrustStore(String type, X509Certificate certificate) throws Exception {
+        KeyStore trustStore = KeyStore.getInstance(type);
         trustStore.load(null, null);
         trustStore.setCertificateEntry("ca", certificate);
         return trustStore;
     }
 
-    static File store(KeyStore keyStore, File file) throws Exception {
+    /**
+     * Writes a store protected by {@link #STORE_PASSWORD}.
+     */
+    public static File store(KeyStore keyStore, File file) throws Exception {
+        return store(keyStore, STORE_PASSWORD, file);
+    }
+
+    public static File store(KeyStore keyStore, String password, File file) throws Exception {
         try (OutputStream out = new FileOutputStream(file)) {
-            keyStore.store(out, STORE_PASSWORD.toCharArray());
+            keyStore.store(out, password.toCharArray());
         }
         return file;
     }

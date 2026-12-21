@@ -35,6 +35,7 @@ import org.apache.flume.api.RpcClientConfigurationConstants;
 import org.apache.flume.api.RpcClientFactory;
 import org.apache.flume.event.EventBuilder;
 import org.apache.flume.thrift.test.ThriftTestingSource;
+import org.apache.flume.thrift.test.X509Certificates;
 import org.junit.After;
 import org.junit.Assume;
 import org.junit.Before;
