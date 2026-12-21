@@ -73,7 +73,8 @@ public class TestThriftSource {
         }
         props.clear();
         props.setProperty("hosts", "h1");
-        props.setProperty("hosts.h1", "0.0.0.0:" + String.valueOf(port));
+        // Matches the test server certificate
+        props.setProperty("hosts.h1", "localhost:" + String.valueOf(port));
         props.setProperty(RpcClientConfigurationConstants.CONFIG_BATCH_SIZE, "10");
         props.setProperty(RpcClientConfigurationConstants.CONFIG_REQUEST_TIMEOUT, "2000");
         channel = new MemoryChannel();

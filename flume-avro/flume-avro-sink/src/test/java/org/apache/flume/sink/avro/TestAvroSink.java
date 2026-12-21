@@ -80,7 +80,8 @@ public class TestAvroSink {
         AvroClassTrust.install();
     }
 
-    private static final String hostname = "127.0.0.1";
+    // Matches the name in the test server certificate
+    private static final String hostname = "localhost";
     private static final Integer port;
 
     static {

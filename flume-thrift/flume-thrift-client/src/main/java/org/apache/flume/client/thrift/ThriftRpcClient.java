@@ -44,6 +44,7 @@ import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLParameters;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManagerFactory;
@@ -356,6 +357,7 @@ public class ThriftRpcClient extends SSLContextAwareAbstractRpcClient {
                         hostname,
                         port,
                         120000,
+                        !trustAllCerts,
                         excludeProtocols,
                         includeProtocols,
                         excludeCipherSuites,
@@ -516,6 +518,7 @@ public class ThriftRpcClient extends SSLContextAwareAbstractRpcClient {
             String host,
             int port,
             int timeout,
+            boolean verifyHostname,
             Set<String> excludeProtocols,
             Set<String> includeProtocols,
             Set<String> excludeCipherSuites,
@@ -524,6 +527,12 @@ public class ThriftRpcClient extends SSLContextAwareAbstractRpcClient {
         try {
             SSLSocket socket = (SSLSocket) factory.createSocket(host, port);
             socket.setSoTimeout(timeout);
+            if (verifyHostname) {
+                SSLParameters sslParameters = socket.getSSLParameters();
+                // Checks the server certificate against the host name, as in RFC 2818
+                sslParameters.setEndpointIdentificationAlgorithm("HTTPS");
+                socket.setSSLParameters(sslParameters);
+            }
 
             List<String> enabledProtocols = new ArrayList<String>();
             for (String protocol : socket.getEnabledProtocols()) {

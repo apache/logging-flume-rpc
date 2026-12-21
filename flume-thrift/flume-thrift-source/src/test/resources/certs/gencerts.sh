@@ -13,7 +13,9 @@ keytool -genkeypair -keyalg RSA -alias client -keystore ../keystorefile.jks -sto
 # Create a signing request for the client                         #
 keytool -keystore ../keystorefile.jks -alias client -certreq -file tmp/client.csr -keypass password -storepass password
 # Sign the client certificate
-openssl x509 -req -CA 'tmp/flume-ca.crt' -CAkey 'tmp/flume-cacert.key' -in tmp/client.csr -out tmp/client.crt_signed -days 10960 -CAcreateserial -passin pass:password
+# The tests connect to `localhost`: the client host name check needs it in the certificate
+printf 'subjectAltName=DNS:localhost,IP:127.0.0.1\n' > tmp/client.ext
+openssl x509 -req -CA 'tmp/flume-ca.crt' -CAkey 'tmp/flume-cacert.key' -in tmp/client.csr -out tmp/client.crt_signed -days 10960 -CAcreateserial -passin pass:password -extfile tmp/client.ext
 # Verify the signed certificate
 openssl verify -CAfile 'tmp/flume-ca.crt' tmp/client.crt_signed
 #Import the client's signed certificate

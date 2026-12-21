@@ -50,7 +50,8 @@ public class TestThriftSink {
     public void setUp() throws Exception {
         sink = new ThriftSink();
         channel = new MemoryChannel();
-        hostname = "0.0.0.0";
+        // Matches the test server certificate
+        hostname = "localhost";
         try (ServerSocket socket = new ServerSocket(0)) {
             port = socket.getLocalPort();
         }
