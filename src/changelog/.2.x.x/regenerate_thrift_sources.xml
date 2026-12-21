@@ -4,5 +4,5 @@
        xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
        type="changed">
   <issue id="6" link="https://github.com/apache/logging-flume-rpc/pull/6"/>
-  <description format="asciidoc">Regenerate the Thrift sources and log through the Log4j API instead of SLF4J in `flume-rpc-thrift`</description>
+  <description format="asciidoc">Log through the Log4j API instead of SLF4J in the Thrift components</description>
 </entry>

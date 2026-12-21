@@ -3,6 +3,7 @@
        xmlns="https://logging.apache.org/xml/ns"
        xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
        type="updated">
+  <issue id="6" link="https://github.com/apache/logging-flume-rpc/pull/6"/>
   <issue id="13" link="https://github.com/apache/logging-flume-rpc/pull/13"/>
-  <description format="asciidoc">Update `org.apache.thrift:libthrift` to version `0.25.0`</description>
+  <description format="asciidoc">Update Thrift to version `0.25.0`</description>
 </entry>

@@ -3,5 +3,7 @@
        xmlns="https://logging.apache.org/xml/ns"
        xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
        type="changed">
-  <description format="asciidoc">Register the `avro` and `thrift` sources and sinks, the `spooldir` source, the `avro` event deserializer and the `avro_event` event serializer through the `org.apache.flume.spi` service provider interfaces.</description>
+  <issue id="29" link="https://github.com/apache/logging-flume-rpc/pull/29"/>
+  <issue id="30" link="https://github.com/apache/logging-flume-rpc/pull/30"/>
+  <description format="asciidoc">Register the `type` aliases of the components with `ServiceLoader`</description>
 </entry>

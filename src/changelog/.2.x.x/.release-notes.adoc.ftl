@@ -20,6 +20,13 @@ ${"[#release-notes-" + release.version?replace("[^a-zA-Z0-9]", "-", "r") + "]"}
 
 <#if release.date?has_content>Release date:: ${release.date}</#if>
 
-This is the first release of Apache Flume RPC, which contains the Avro and Thrift RPC components and the embedded agent moved out of the main Flume repository.
+This is the first release of Apache Flume RPC, which contains the components moved out of the main Flume repository in Flume 2.0.0:
+
+* the Avro client, source and sink, and the Avro event serializer (`flume-avro-client`, `flume-avro-source`, `flume-avro-sink` and `flume-avro-serializer`),
+* the Thrift client, source and sink (`flume-thrift-client`, `flume-thrift-source` and `flume-thrift-sink`),
+* the spooling directory source (`flume-spooldir-source`),
+* the embedded agent (`flume-embedded-agent`).
+
+It requires Flume 2.0.0 or later.
 
 <#include "../.changelog.adoc.ftl">
