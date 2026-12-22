@@ -150,7 +150,6 @@ project:
     - flume-avro-sink
     - flume-avro-source
     - flume-embedded-agent
-    - flume-rpc-bom
     - flume-rpc-parent
     - flume-spooldir-source
     - flume-thrift-client
