@@ -53,6 +53,7 @@ import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLEngine;
+import javax.net.ssl.SSLParameters;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.TrustManagerFactory;
 import javax.net.ssl.X509TrustManager;
@@ -130,14 +131,15 @@ public class NettyAvroRpcClient extends SSLContextAwareAbstractRpcClient {
                 Executors.newCachedThreadPool(new TransceiverThreadFactory("Flume Avro RPC Client Call Invoker"));
 
         try {
-            transceiver = new NettyTransceiver(this.address, Math.toIntExact(tu.toMillis(timeout)), (ch) -> {
+            InetSocketAddress address = this.address;
+            transceiver = new NettyTransceiver(address, Math.toIntExact(tu.toMillis(timeout)), (ch) -> {
                 ChannelPipeline pipeline = ch.pipeline();
                 if (enableDeflateCompression) {
                     ZlibEncoder encoder = new JZlibEncoder(compressionLevel);
                     pipeline.addFirst("deflater", encoder);
                     pipeline.addFirst("inflater", new JZlibDecoder());
                 }
-                SSLEngine engine = createSSLEngine();
+                SSLEngine engine = createSSLEngine(address);
                 if (engine != null) {
                     engine.setUseClientMode(true);
                     pipeline.addLast("ssl", new SslHandler(engine));
@@ -564,7 +566,7 @@ public class NettyAvroRpcClient extends SSLContextAwareAbstractRpcClient {
         }
     }
 
-    private SSLEngine createSSLEngine() {
+    private SSLEngine createSSLEngine(InetSocketAddress address) {
         TrustManager[] managers;
         try {
             if (enableSsl) {
@@ -593,8 +595,15 @@ public class NettyAvroRpcClient extends SSLContextAwareAbstractRpcClient {
 
                 SSLContext sslContext = SSLContext.getInstance("TLS");
                 sslContext.init(null, managers, null);
-                SSLEngine sslEngine = sslContext.createSSLEngine();
+                // The peer host enables SNI and is needed to verify the server identity
+                SSLEngine sslEngine = sslContext.createSSLEngine(address.getHostString(), address.getPort());
                 sslEngine.setUseClientMode(true);
+                if (!trustAllCerts) {
+                    SSLParameters sslParameters = sslEngine.getSSLParameters();
+                    // Checks the server certificate against the host name, as in RFC 2818
+                    sslParameters.setEndpointIdentificationAlgorithm("HTTPS");
+                    sslEngine.setSSLParameters(sslParameters);
+                }
 
                 List<String> enabledProtocols = new ArrayList<String>();
                 for (String protocol : sslEngine.getEnabledProtocols()) {

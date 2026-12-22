@@ -17,6 +17,7 @@
 package org.apache.flume.sink.thrift;
 
 import com.google.common.base.Charsets;
+import java.io.File;
 import java.net.ServerSocket;
 import java.nio.charset.Charset;
 import java.util.concurrent.atomic.AtomicLong;
@@ -33,13 +34,34 @@ import org.apache.flume.event.EventBuilder;
 import org.apache.flume.lifecycle.LifecycleController;
 import org.apache.flume.lifecycle.LifecycleState;
 import org.apache.flume.thrift.test.ThriftTestingSource;
+import org.apache.flume.thrift.test.X509Certificates;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 public class TestThriftSink {
+
+    // Generated stores for a `localhost` server
+    @ClassRule
+    public static final TemporaryFolder TEMP_FOLDER = new TemporaryFolder();
+
+    private static String keyStore;
+    private static String trustStore;
+
+    @BeforeClass
+    public static void createStores() throws Exception {
+        File keyStoreFile = TEMP_FOLDER.newFile("keystore.jks");
+        File trustStoreFile = TEMP_FOLDER.newFile("truststore.jks");
+        X509Certificates.createLocalhostStores(keyStoreFile, trustStoreFile, "JKS", "password");
+        keyStore = keyStoreFile.getAbsolutePath();
+        trustStore = trustStoreFile.getAbsolutePath();
+    }
+
     private ThriftTestingSource src;
     private ThriftSink sink;
     private MemoryChannel channel;
@@ -50,7 +72,8 @@ public class TestThriftSink {
     public void setUp() throws Exception {
         sink = new ThriftSink();
         channel = new MemoryChannel();
-        hostname = "0.0.0.0";
+        // Matches the test server certificate
+        hostname = "localhost";
         try (ServerSocket socket = new ServerSocket(0)) {
             port = socket.getLocalPort();
         }
@@ -204,7 +227,7 @@ public class TestThriftSink {
     public void testSslProcessWithComponentTruststore() throws Exception {
         Context context = createBaseContext();
         context.put("ssl", String.valueOf(true));
-        context.put("truststore", "src/test/resources/truststorefile.jks");
+        context.put("truststore", trustStore);
         context.put("truststore-password", "password");
 
         Configurables.configure(sink, context);
@@ -217,7 +240,7 @@ public class TestThriftSink {
     public void testSslProcessWithComponentTruststoreNoPassword() throws Exception {
         Context context = createBaseContext();
         context.put("ssl", String.valueOf(true));
-        context.put("truststore", "src/test/resources/truststorefile.jks");
+        context.put("truststore", trustStore);
 
         Configurables.configure(sink, context);
 
@@ -227,7 +250,7 @@ public class TestThriftSink {
     @Ignore("This test is flakey and causes tests to fail pretty often.")
     @Test
     public void testSslProcessWithGlobalTruststore() throws Exception {
-        System.setProperty("javax.net.ssl.trustStore", "src/test/resources/truststorefile.jks");
+        System.setProperty("javax.net.ssl.trustStore", trustStore);
         System.setProperty("javax.net.ssl.trustStorePassword", "password");
 
         Context context = createBaseContext();
@@ -244,7 +267,7 @@ public class TestThriftSink {
     @Ignore("This test is flakey and causes tests to fail pretty often.")
     @Test
     public void testSslProcessWithGlobalTruststoreNoPassword() throws Exception {
-        System.setProperty("javax.net.ssl.trustStore", "src/test/resources/truststorefile.jks");
+        System.setProperty("javax.net.ssl.trustStore", trustStore);
 
         Context context = createBaseContext();
         context.put("ssl", String.valueOf(true));
@@ -261,7 +284,7 @@ public class TestThriftSink {
                 ThriftTestingSource.HandlerType.OK.name(),
                 port,
                 ThriftRpcClient.COMPACT_PROTOCOL,
-                "src/test/resources/keystorefile.jks",
+                keyStore,
                 "password",
                 KeyManagerFactory.getDefaultAlgorithm(),
                 "JKS");
@@ -299,7 +322,7 @@ public class TestThriftSink {
 
         Context context = createBaseContext();
         context.put("ssl", String.valueOf(true));
-        context.put("truststore", "src/test/resources/truststorefile.jks");
+        context.put("truststore", trustStore);
         context.put("truststore-password", "password");
 
         Configurables.configure(sink, context);
@@ -316,7 +339,7 @@ public class TestThriftSink {
                 ThriftTestingSource.HandlerType.OK.name(),
                 port,
                 ThriftRpcClient.COMPACT_PROTOCOL,
-                "src/test/resources/keystorefile.jks",
+                keyStore,
                 "password",
                 KeyManagerFactory.getDefaultAlgorithm(),
                 "JKS");
