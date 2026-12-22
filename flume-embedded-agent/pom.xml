@@ -20,8 +20,9 @@
 
   <parent>
     <groupId>org.apache.flume</groupId>
-    <artifactId>flume-rpc</artifactId>
+    <artifactId>flume-rpc-parent</artifactId>
     <version>${revision}</version>
+    <relativePath>../flume-rpc-parent</relativePath>
   </parent>
 
   <artifactId>flume-embedded-agent</artifactId>

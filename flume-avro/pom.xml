@@ -21,8 +21,9 @@
 
   <parent>
     <groupId>org.apache.flume</groupId>
-    <artifactId>flume-rpc</artifactId>
+    <artifactId>flume-rpc-parent</artifactId>
     <version>${revision}</version>
+    <relativePath>../flume-rpc-parent</relativePath>
   </parent>
 
   <artifactId>flume-avro</artifactId>
@@ -37,7 +38,7 @@
   </modules>
 
   <properties>
-    <!-- Only a reactor aggregator: its modules inherit from `flume-rpc`, so it is neither installed nor deployed. -->
+    <!-- Only a reactor aggregator: its modules inherit from `flume-rpc-parent`, so it is neither installed nor deployed. -->
     <maven.install.skip>true</maven.install.skip>
     <maven.deploy.skip>true</maven.deploy.skip>
   </properties>
