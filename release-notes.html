@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Release notes :: Apache Flume RPC</title>
+    <link rel="canonical" href="https://logging.apache.org/flume/2.x/rpc/release-notes.html">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="./_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://logging.apache.org/flume/2.x/rpc">Apache Flume RPC</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">Apache Flume RPC</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="user-guide.html">User Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="developer-guide.html">Developer Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="download.html">Download</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="release-notes.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="source.html">Source Repository</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="/flume/2.x/index.html">Apache Flume</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Apache Flume RPC</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Apache Flume RPC</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Apache Flume RPC</a></li>
+    <li><a href="release-notes.html">Release Notes</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Release notes</h1>
+<div class="sect1">
+<h2 id="release-notes-2-0-0"><a class="anchor" href="#release-notes-2-0-0"></a>2.0.0</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Release date</dt>
+<dd>
+<p>2026-12-22</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>This is the first release of Apache Flume RPC, which contains the components moved out of the main Flume repository in Flume 2.0.0:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the Avro client, source and sink, and the Avro event serializer (<code>flume-avro-client</code>, <code>flume-avro-source</code>, <code>flume-avro-sink</code> and <code>flume-avro-serializer</code>),</p>
+</li>
+<li>
+<p>the Thrift client, source and sink (<code>flume-thrift-client</code>, <code>flume-thrift-source</code> and <code>flume-thrift-sink</code>),</p>
+</li>
+<li>
+<p>the spooling directory source (<code>flume-spooldir-source</code>),</p>
+</li>
+<li>
+<p>the embedded agent (<code>flume-embedded-agent</code>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>It requires Flume 2.0.0 or later.</p>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-0-0-added"><a class="anchor" href="#release-notes-2-0-0-added"></a>Added</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Add the Avro and Thrift clients, sources and sinks, the spooling directory source and the embedded agent, moved out of the main Flume repository. The clients only depend on <code>flume-sdk</code> (<a href="https://github.com/apache/logging-flume/pull/431">431</a>, <a href="https://github.com/apache/logging-flume/pull/438">438</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/14">14</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/15">15</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-0-0-changed"><a class="anchor" href="#release-notes-2-0-0-changed"></a>Changed</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Register the <code>type</code> aliases of the components with <code>ServiceLoader</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/29">29</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/30">30</a>)</p>
+</li>
+<li>
+<p>Move the Avro protocol classes to <code>org.apache.flume.avro</code> and the Thrift classes to <code>org.apache.flume.client.thrift</code>, <code>org.apache.flume.source.thrift</code> and <code>org.apache.flume.sink.thrift</code>. Flume 1.x clients need Avro 1.11.1 or later to connect to a Flume 2.x Avro source (<a href="https://issues.apache.org/jira/browse/AVRO-3133">AVRO-3133</a>) (<a href="https://github.com/apache/logging-flume-rpc/pull/14">14</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/24">24</a>)</p>
+</li>
+<li>
+<p>Log through the Log4j API instead of SLF4J in the Thrift components (<a href="https://github.com/apache/logging-flume-rpc/pull/6">6</a>)</p>
+</li>
+<li>
+<p>Honour the <code>threads</code> property of the Thrift source (<a href="https://github.com/apache/logging-flume-rpc/pull/33">33</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-0-0-fixed"><a class="anchor" href="#release-notes-2-0-0-fixed"></a>Fixed</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Fix the spooling directory source keeping its meta file open on Windows (<a href="https://github.com/apache/logging-flume-rpc/pull/9">9</a>)</p>
+</li>
+<li>
+<p>Check the server host name against its certificate in the TLS connections of the Avro and Thrift RPC clients, unless <code>trust-all-certs</code> is enabled</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-0-0-updated"><a class="anchor" href="#release-notes-2-0-0-updated"></a>Updated</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Update Avro to version <code>1.12.2</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/8">8</a>)</p>
+</li>
+<li>
+<p>Update Thrift to version <code>0.25.0</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/6">6</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/13">13</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="./_/js/site.js" data-ui-root-path="./_"></script>
+<script async src="./_/js/vendor/highlight.js"></script>
+  </body>
+</html>
