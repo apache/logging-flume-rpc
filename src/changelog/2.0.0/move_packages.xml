@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="https://logging.apache.org/xml/ns"
+       xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
+       type="changed">
+  <issue id="14" link="https://github.com/apache/logging-flume-rpc/pull/14"/>
+  <issue id="24" link="https://github.com/apache/logging-flume-rpc/pull/24"/>
+  <description format="asciidoc">Move the Avro protocol classes to `org.apache.flume.avro` and the Thrift classes to `org.apache.flume.client.thrift`, `org.apache.flume.source.thrift` and `org.apache.flume.sink.thrift`. Flume 1.x clients need Avro 1.11.1 or later to connect to a Flume 2.x Avro source (https://issues.apache.org/jira/browse/AVRO-3133[AVRO-3133])</description>
+</entry>

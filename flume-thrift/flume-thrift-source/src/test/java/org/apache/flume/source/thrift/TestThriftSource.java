@@ -22,6 +22,7 @@ import static org.mockito.Mockito.doThrow;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
+import java.io.File;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.util.ArrayList;
@@ -51,14 +52,34 @@ import org.apache.flume.event.Event;
 import org.apache.flume.event.EventBuilder;
 import org.apache.flume.exception.ChannelException;
 import org.apache.flume.instrumentation.SourceCounter;
+import org.apache.flume.thrift.test.X509Certificates;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 import org.mockito.Mockito;
 
 public class TestThriftSource {
+
+    // Generated stores for a `localhost` server
+    @ClassRule
+    public static final TemporaryFolder TEMP_FOLDER = new TemporaryFolder();
+
+    private static String keyStore;
+    private static String trustStore;
+
+    @BeforeClass
+    public static void createStores() throws Exception {
+        File keyStoreFile = TEMP_FOLDER.newFile("keystore.jks");
+        File trustStoreFile = TEMP_FOLDER.newFile("truststore.jks");
+        X509Certificates.createLocalhostStores(keyStoreFile, trustStoreFile, "JKS", "password");
+        keyStore = keyStoreFile.getAbsolutePath();
+        trustStore = trustStoreFile.getAbsolutePath();
+    }
 
     private ThriftSource source;
     private MemoryChannel channel;
@@ -73,7 +94,8 @@ public class TestThriftSource {
         }
         props.clear();
         props.setProperty("hosts", "h1");
-        props.setProperty("hosts.h1", "0.0.0.0:" + String.valueOf(port));
+        // Matches the test server certificate
+        props.setProperty("hosts.h1", "localhost:" + String.valueOf(port));
         props.setProperty(RpcClientConfigurationConstants.CONFIG_BATCH_SIZE, "10");
         props.setProperty(RpcClientConfigurationConstants.CONFIG_REQUEST_TIMEOUT, "2000");
         channel = new MemoryChannel();
@@ -106,7 +128,7 @@ public class TestThriftSource {
         context.put(ThriftSource.CONFIG_BIND, "0.0.0.0");
         context.put(ThriftSource.CONFIG_PORT, String.valueOf(port));
         context.put("ssl", "true");
-        context.put("keystore", "src/test/resources/keystorefile.jks");
+        context.put("keystore", keyStore);
         context.put("keystore-password", "password");
         context.put("keystore-type", "JKS");
 
@@ -119,7 +141,7 @@ public class TestThriftSource {
     @Test
     public void testAppendSSLWithGlobalKeystore() throws Exception {
 
-        System.setProperty("javax.net.ssl.keyStore", "src/test/resources/keystorefile.jks");
+        System.setProperty("javax.net.ssl.keyStore", keyStore);
         System.setProperty("javax.net.ssl.keyStorePassword", "password");
         System.setProperty("javax.net.ssl.keyStoreType", "JKS");
 
@@ -151,7 +173,7 @@ public class TestThriftSource {
         // Lower than the default minimum number of threads of TThreadPoolServer
         context.put(ThriftSource.CONFIG_THREADS, "1");
         context.put("ssl", "true");
-        context.put("keystore", "src/test/resources/keystorefile.jks");
+        context.put("keystore", keyStore);
         context.put("keystore-password", "password");
         context.put("keystore-type", "JKS");
 
@@ -178,7 +200,7 @@ public class TestThriftSource {
         // TThreadPoolServer requires at least one worker thread
         context.put(ThriftSource.CONFIG_THREADS, "0");
         context.put("ssl", "true");
-        context.put("keystore", "src/test/resources/keystorefile.jks");
+        context.put("keystore", keyStore);
         context.put("keystore-password", "password");
         context.put("keystore-type", "JKS");
 
@@ -188,7 +210,7 @@ public class TestThriftSource {
     private void doAppendSSL() throws IOException {
         Properties sslprops = (Properties) props.clone();
         sslprops.put("ssl", "true");
-        sslprops.put("truststore", "src/test/resources/truststorefile.jks");
+        sslprops.put("truststore", trustStore);
         sslprops.put("truststore-password", "password");
         client = RpcClientFactory.getThriftInstance(sslprops);
 

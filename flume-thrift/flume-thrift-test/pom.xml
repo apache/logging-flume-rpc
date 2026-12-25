@@ -23,7 +23,7 @@
     <groupId>org.apache.flume</groupId>
     <artifactId>flume-rpc-parent</artifactId>
     <version>${revision}</version>
-    <relativePath>../../flume-rpc-parent</relativePath>
+    <relativePath>../..</relativePath>
   </parent>
 
   <artifactId>flume-thrift-test</artifactId>
@@ -52,6 +52,11 @@
     <dependency>
       <groupId>org.apache.thrift</groupId>
       <artifactId>libthrift</artifactId>
+    </dependency>
+    <!-- Generates the certificates of the TLS tests -->
+    <dependency>
+      <groupId>org.bouncycastle</groupId>
+      <artifactId>bcpkix-jdk18on</artifactId>
     </dependency>
     <dependency>
       <groupId>org.apache.logging.log4j</groupId>

@@ -23,8 +23,10 @@ import io.netty.channel.nio.NioIoHandler;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.handler.ssl.SslHandler;
 import io.netty.util.concurrent.Future;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.nio.charset.Charset;
@@ -67,7 +69,10 @@ import org.apache.flume.lifecycle.LifecycleController;
 import org.apache.flume.lifecycle.LifecycleState;
 import org.apache.flume.source.avro.AvroSource;
 import org.junit.Assert;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 import org.mockito.Mockito;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -80,7 +85,8 @@ public class TestAvroSink {
         AvroClassTrust.install();
     }
 
-    private static final String hostname = "127.0.0.1";
+    // Matches the name in the test server certificate
+    private static final String hostname = "localhost";
     private static final Integer port;
 
     static {
@@ -89,6 +95,22 @@ public class TestAvroSink {
         } catch (IOException e) {
             throw new AssertionError("Cannot find free port", e);
         }
+    }
+
+    // Generated stores for a `localhost` server
+    @ClassRule
+    public static final TemporaryFolder TEMP_FOLDER = new TemporaryFolder();
+
+    private static String keyStore;
+    private static String trustStore;
+
+    @BeforeClass
+    public static void createStores() throws Exception {
+        File keyStoreFile = TEMP_FOLDER.newFile("server.p12");
+        File trustStoreFile = TEMP_FOLDER.newFile("truststore.jks");
+        X509Certificates.createLocalhostStores(keyStoreFile, "PKCS12", trustStoreFile, "JKS", "password");
+        keyStore = keyStoreFile.getAbsolutePath();
+        trustStore = trustStoreFile.getAbsolutePath();
     }
 
     private AvroSink sink;
@@ -441,7 +463,7 @@ public class TestAvroSink {
 
         Context context = createBaseContext();
         context.put("ssl", String.valueOf(true));
-        context.put("truststore", "src/test/resources/truststore.jks");
+        context.put("truststore", trustStore);
         context.put("truststore-password", "password");
 
         Configurables.configure(sink, context);
@@ -456,7 +478,7 @@ public class TestAvroSink {
 
         Context context = createBaseContext();
         context.put("ssl", String.valueOf(true));
-        context.put("truststore", "src/test/resources/truststore.jks");
+        context.put("truststore", trustStore);
 
         Configurables.configure(sink, context);
 
@@ -468,7 +490,7 @@ public class TestAvroSink {
             throws InterruptedException, EventDeliveryException, InstantiationException, IllegalAccessException {
         setUpSink();
 
-        System.setProperty("javax.net.ssl.trustStore", "src/test/resources/truststore.jks");
+        System.setProperty("javax.net.ssl.trustStore", trustStore);
         System.setProperty("javax.net.ssl.trustStorePassword", "password");
 
         Context context = createBaseContext();
@@ -487,7 +509,7 @@ public class TestAvroSink {
             throws InterruptedException, EventDeliveryException, InstantiationException, IllegalAccessException {
         setUpSink();
 
-        System.setProperty("javax.net.ssl.trustStore", "src/test/resources/truststore.jks");
+        System.setProperty("javax.net.ssl.trustStore", trustStore);
 
         Context context = createBaseContext();
         context.put("ssl", String.valueOf(true));
@@ -561,7 +583,7 @@ public class TestAvroSink {
         context.put("threads", "50");
         context.put("compression-type", "deflate");
         context.put("ssl", String.valueOf(true));
-        context.put("keystore", "src/test/resources/server.p12");
+        context.put("keystore", keyStore);
         context.put("keystore-password", "password");
         context.put("keystore-type", "PKCS12");
 
@@ -889,12 +911,13 @@ public class TestAvroSink {
     }
 
     private SSLEngine createSSLEngine() {
-        String keystore = "src/test/resources/server.p12";
         String keystorePassword = "password";
         String keystoreType = "PKCS12";
         try {
             KeyStore ks = KeyStore.getInstance(keystoreType);
-            ks.load(new FileInputStream(keystore), keystorePassword.toCharArray());
+            try (InputStream in = new FileInputStream(keyStore)) {
+                ks.load(in, keystorePassword.toCharArray());
+            }
 
             // Set up key manager factory to use our key store
             KeyManagerFactory kmf = KeyManagerFactory.getInstance(getAlgorithm());

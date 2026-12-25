@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="https://logging.apache.org/xml/ns"
+       xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
+       type="added">
+  <issue id="431" link="https://github.com/apache/logging-flume/pull/431"/>
+  <issue id="438" link="https://github.com/apache/logging-flume/pull/438"/>
+  <issue id="14" link="https://github.com/apache/logging-flume-rpc/pull/14"/>
+  <issue id="15" link="https://github.com/apache/logging-flume-rpc/pull/15"/>
+  <description format="asciidoc">Add the Avro and Thrift clients, sources and sinks, the spooling directory source and the embedded agent, moved out of the main Flume repository. The clients only depend on `flume-sdk`</description>
+</entry>

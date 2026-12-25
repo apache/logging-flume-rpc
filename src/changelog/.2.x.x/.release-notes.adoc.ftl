@@ -20,6 +20,6 @@ ${"[#release-notes-" + release.version?replace("[^a-zA-Z0-9]", "-", "r") + "]"}
 
 <#if release.date?has_content>Release date:: ${release.date}</#if>
 
-This is the first release of Apache Flume RPC, which contains the Avro and Thrift RPC components and the embedded agent moved out of the main Flume repository.
+This release...
 
 <#include "../.changelog.adoc.ftl">

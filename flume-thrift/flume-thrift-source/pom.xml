@@ -23,7 +23,7 @@
     <groupId>org.apache.flume</groupId>
     <artifactId>flume-rpc-parent</artifactId>
     <version>${revision}</version>
-    <relativePath>../../flume-rpc-parent</relativePath>
+    <relativePath>../..</relativePath>
   </parent>
 
   <artifactId>flume-thrift-source</artifactId>
@@ -70,6 +70,12 @@
     <dependency>
       <groupId>org.apache.flume</groupId>
       <artifactId>flume-core-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.flume</groupId>
+      <artifactId>flume-thrift-test</artifactId>
+      <version>${project.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>

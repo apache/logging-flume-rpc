@@ -1240,6 +1240,7 @@ The higher the number the more compression
 
 Set to true to enable SSL for this AvroSink.
 When configuring SSL, you can optionally set a <<avro-sink-truststore>>, <<avro-sink-truststore-password>>, <<avro-sink-truststore-type>>, and specify whether to <<avro-sink-trust-all-certs>>.
+The sink checks that the certificate of the Avro Source matches the configured `hostname`: a DNS name or an IP address.
 
 [id=avro-sink-trust-all-certs]
 === `trust-all-certs`
@@ -1465,7 +1466,8 @@ This will allow the sink to connect to hosts behind a hardware load-balancer whe
 |===
 
 Set to true to enable SSL for this ThriftSink.
-When configuring SSL, you can optionally set a <<thrift-sink-truststore>>, <<thrift-sink-truststore-password>> and <<thrift-sink-truststore-type>>
+When configuring SSL, you can optionally set a <<thrift-sink-truststore>>, <<thrift-sink-truststore-password>> and <<thrift-sink-truststore-type>>.
+The sink checks that the certificate of the Thrift Source matches the configured `hostname`: a DNS name or an IP address.
 
 [id=thrift-sink-truststore]
 === `truststore`

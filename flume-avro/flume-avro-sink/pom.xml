@@ -23,7 +23,7 @@
     <groupId>org.apache.flume</groupId>
     <artifactId>flume-rpc-parent</artifactId>
     <version>${revision}</version>
-    <relativePath>../../flume-rpc-parent</relativePath>
+    <relativePath>../..</relativePath>
   </parent>
 
   <artifactId>flume-avro-sink</artifactId>
@@ -86,6 +86,11 @@
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.bouncycastle</groupId>
+      <artifactId>bcpkix-jdk18on</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
