@@ -2274,7 +2274,8 @@ The higher the number the more compression</p>
 </table>
 <div class="paragraph">
 <p>Set to true to enable SSL for this AvroSink.
-When configuring SSL, you can optionally set a <a href="#avro-sink-truststore"><code>truststore</code></a>, <a href="#avro-sink-truststore-password"><code>truststore-password</code></a>, <a href="#avro-sink-truststore-type"><code>truststore-type</code></a>, and specify whether to <a href="#avro-sink-trust-all-certs"><code>trust-all-certs</code></a>.</p>
+When configuring SSL, you can optionally set a <a href="#avro-sink-truststore"><code>truststore</code></a>, <a href="#avro-sink-truststore-password"><code>truststore-password</code></a>, <a href="#avro-sink-truststore-type"><code>truststore-type</code></a>, and specify whether to <a href="#avro-sink-trust-all-certs"><code>trust-all-certs</code></a>.
+The sink checks that the certificate of the Avro Source matches the configured <code>hostname</code>: a DNS name or an IP address.</p>
 </div>
 </div>
 <div class="sect2">
@@ -2662,7 +2663,8 @@ This will allow the sink to connect to hosts behind a hardware load-balancer whe
 </table>
 <div class="paragraph">
 <p>Set to true to enable SSL for this ThriftSink.
-When configuring SSL, you can optionally set a <a href="#thrift-sink-truststore"><code>truststore</code></a>, <a href="#thrift-sink-truststore-password"><code>truststore-password</code></a> and <a href="#thrift-sink-truststore-type"><code>truststore-type</code></a></p>
+When configuring SSL, you can optionally set a <a href="#thrift-sink-truststore"><code>truststore</code></a>, <a href="#thrift-sink-truststore-password"><code>truststore-password</code></a> and <a href="#thrift-sink-truststore-type"><code>truststore-type</code></a>.
+The sink checks that the certificate of the Thrift Source matches the configured <code>hostname</code>: a DNS name or an IP address.</p>
 </div>
 </div>
 <div class="sect2">

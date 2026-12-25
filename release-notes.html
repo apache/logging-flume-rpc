@@ -116,86 +116,89 @@
 <article class="doc">
 <h1 class="page">Release notes</h1>
 <div class="sect1">
-<h2 id="release-notes-2-x-x"><a class="anchor" href="#release-notes-2-x-x"></a>2.x.x</h2>
+<h2 id="release-notes-2-0-0"><a class="anchor" href="#release-notes-2-0-0"></a>2.0.0</h2>
 <div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Release date</dt>
+<dd>
+<p>2026-12-22</p>
+</dd>
+</dl>
+</div>
 <div class="paragraph">
-<p>This is the first release of Apache Flume RPC, which contains the Avro and Thrift RPC components and the embedded agent moved out of the main Flume repository.</p>
+<p>This is the first release of Apache Flume RPC, which contains the components moved out of the main Flume repository in Flume 2.0.0:</p>
 </div>
-<div class="sect2">
-<h3 id="release-notes-2-x-x-added"><a class="anchor" href="#release-notes-2-x-x-added"></a>Added</h3>
 <div class="ulist">
 <ul>
 <li>
-<p>Add <code>flume-rpc-avro</code>, <code>flume-rpc-thrift</code> and <code>flume-embedded-agent</code>, moved out of the main Flume repository (<a href="https://github.com/apache/logging-flume/pull/431">431</a>)</p>
+<p>the Avro client, source and sink, and the Avro event serializer (<code>flume-avro-client</code>, <code>flume-avro-source</code>, <code>flume-avro-sink</code> and <code>flume-avro-serializer</code>),</p>
+</li>
+<li>
+<p>the Thrift client, source and sink (<code>flume-thrift-client</code>, <code>flume-thrift-source</code> and <code>flume-thrift-sink</code>),</p>
+</li>
+<li>
+<p>the spooling directory source (<code>flume-spooldir-source</code>),</p>
+</li>
+<li>
+<p>the embedded agent (<code>flume-embedded-agent</code>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>It requires Flume 2.0.0 or later.</p>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-0-0-added"><a class="anchor" href="#release-notes-2-0-0-added"></a>Added</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Add the Avro and Thrift clients, sources and sinks, the spooling directory source and the embedded agent, moved out of the main Flume repository. The clients only depend on <code>flume-sdk</code> (<a href="https://github.com/apache/logging-flume/pull/431">431</a>, <a href="https://github.com/apache/logging-flume/pull/438">438</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/14">14</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/15">15</a>)</p>
 </li>
 </ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="release-notes-2-x-x-changed"><a class="anchor" href="#release-notes-2-x-x-changed"></a>Changed</h3>
+<h3 id="release-notes-2-0-0-changed"><a class="anchor" href="#release-notes-2-0-0-changed"></a>Changed</h3>
 <div class="ulist">
 <ul>
 <li>
-<p>Register the <code>avro</code> and <code>thrift</code> sources and sinks, the <code>spooldir</code> source, the <code>avro</code> event deserializer and the <code>avro_event</code> event serializer through the <code>org.apache.flume.spi</code> service provider interfaces.</p>
+<p>Register the <code>type</code> aliases of the components with <code>ServiceLoader</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/29">29</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/30">30</a>)</p>
 </li>
 <li>
-<p>Regenerate the Thrift sources and log through the Log4j API instead of SLF4J in <code>flume-rpc-thrift</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/6">6</a>)</p>
+<p>Move the Avro protocol classes to <code>org.apache.flume.avro</code> and the Thrift classes to <code>org.apache.flume.client.thrift</code>, <code>org.apache.flume.source.thrift</code> and <code>org.apache.flume.sink.thrift</code>. Flume 1.x clients need Avro 1.11.1 or later to connect to a Flume 2.x Avro source (<a href="https://issues.apache.org/jira/browse/AVRO-3133">AVRO-3133</a>) (<a href="https://github.com/apache/logging-flume-rpc/pull/14">14</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/24">24</a>)</p>
 </li>
 <li>
-<p>Move the Avro RPC protocol classes (<code>AvroSourceProtocol</code>, <code>AvroFlumeEvent</code> and <code>Status</code>) from <code>org.apache.flume.source.avro</code> to <code>org.apache.flume.avro</code>, so that <code>AvroSource</code> can use the <code>org.apache.flume.source.avro</code> package. Flume 1.x clients can only connect to a Flume 2.x Avro source if they use Avro 1.11.1 or later, since Avro 1.11.0 (shipped with Flume 1.11.0) rejects the renamed <code>Status</code> enum (see <a href="https://issues.apache.org/jira/browse/AVRO-3133">AVRO-3133</a>). Flume 2.x clients can connect to Flume 1.x Avro sources without changes.</p>
+<p>Log through the Log4j API instead of SLF4J in the Thrift components (<a href="https://github.com/apache/logging-flume-rpc/pull/6">6</a>)</p>
 </li>
 <li>
-<p>Split <code>flume-rpc-avro</code> into <code>flume-avro-client</code>, <code>flume-avro-source</code>, <code>flume-avro-sink</code>, <code>flume-avro-serializer</code> and <code>flume-spooldir-source</code>, so Avro clients only depend on <code>flume-sdk</code>.</p>
-</li>
-<li>
-<p>Split <code>flume-rpc-thrift</code> into <code>flume-thrift-client</code>, <code>flume-thrift-source</code> and <code>flume-thrift-sink</code>, so Thrift clients only depend on <code>flume-sdk</code>. The classes move to the <code>org.apache.flume.client.thrift</code>, <code>org.apache.flume.source.thrift</code> and <code>org.apache.flume.sink.thrift</code> packages</p>
-</li>
-<li>
-<p>Pass the <code>threads</code> property of the Thrift source to the Thrift server: use the defaults of the Thrift server when it is not set, process the requests on the selector threads when it is <code>0</code>, and reject negative values, or <code>0</code> with SSL or Kerberos (<a href="https://github.com/apache/logging-flume-rpc/pull/33">33</a>)</p>
+<p>Honour the <code>threads</code> property of the Thrift source (<a href="https://github.com/apache/logging-flume-rpc/pull/33">33</a>)</p>
 </li>
 </ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="release-notes-2-x-x-fixed"><a class="anchor" href="#release-notes-2-x-x-fixed"></a>Fixed</h3>
+<h3 id="release-notes-2-0-0-fixed"><a class="anchor" href="#release-notes-2-0-0-fixed"></a>Fixed</h3>
 <div class="ulist">
 <ul>
 <li>
-<p>Close the position tracker when <code>ReliableSpoolingFileEventReader</code> is closed, so that the meta file no longer stays open on Windows (<a href="https://github.com/apache/logging-flume-rpc/pull/9">9</a>)</p>
+<p>Fix the spooling directory source keeping its meta file open on Windows (<a href="https://github.com/apache/logging-flume-rpc/pull/9">9</a>)</p>
+</li>
+<li>
+<p>Check the server host name against its certificate in the TLS connections of the Avro and Thrift RPC clients, unless <code>trust-all-certs</code> is enabled</p>
 </li>
 </ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="release-notes-2-x-x-updated"><a class="anchor" href="#release-notes-2-x-x-updated"></a>Updated</h3>
+<h3 id="release-notes-2-0-0-updated"><a class="anchor" href="#release-notes-2-0-0-updated"></a>Updated</h3>
 <div class="ulist">
 <ul>
 <li>
-<p>Update <code>github/codeql-action/analyze</code> to version <code>4.38.2</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/12">12</a>)</p>
+<p>Update Avro to version <code>1.12.2</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/8">8</a>)</p>
 </li>
 <li>
-<p>Update <code>github/codeql-action/autobuild</code> to version <code>4.38.2</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/12">12</a>)</p>
-</li>
-<li>
-<p>Update <code>github/codeql-action/init</code> to version <code>4.38.2</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/12">12</a>)</p>
-</li>
-<li>
-<p>Update <code>org.apache.avro:avro-ipc-netty</code> to version <code>1.12.2</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/8">8</a>)</p>
-</li>
-<li>
-<p>Update <code>org.apache.avro:avro-maven-plugin</code> to version <code>1.12.2</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/8">8</a>)</p>
-</li>
-<li>
-<p>Update <code>org.apache.avro:avro</code> to version <code>1.12.2</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/8">8</a>)</p>
-</li>
-<li>
-<p>Update <code>org.apache.maven.wrapper:maven-wrapper</code> to version <code>3.3.4</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/37">37</a>)</p>
-</li>
-<li>
-<p>Update <code>org.apache.maven:apache-maven</code> to version <code>3.10.3</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/37">37</a>)</p>
-</li>
-<li>
-<p>Update <code>org.apache.thrift:libthrift</code> to version <code>0.25.0</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/13">13</a>)</p>
+<p>Update Thrift to version <code>0.25.0</code> (<a href="https://github.com/apache/logging-flume-rpc/pull/6">6</a>, <a href="https://github.com/apache/logging-flume-rpc/pull/13">13</a>)</p>
 </li>
 </ul>
 </div>
